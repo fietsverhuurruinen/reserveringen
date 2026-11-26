@@ -1,0 +1,587 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>KL Rentals – e-bike verhuur in Ruinen</title>
+<meta name="description" content="Huur een Shimano Steps e-bike in Ruinen (Drenthe). Sleutels ophalen bij de receptie van Hotel Kuik. €35 per dag per fiets.">
+<meta name="theme-color" content="#2C7C77">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Teal + blauwgrijs uit de drukproef */
+:root{
+  --bg:#F1F5F5; --surface:#FFFFFF; --sunk:#E6EEEE; --ink:#15302E; --muted:#5A716F; --line:#D3DFDE;
+  --accent:#2C7C77; --accent-ink:#FFFFFF; --steel:#5A7A96;
+  --good:#2E7D4F; --good-bg:#E2F2E8; --warn:#9A6300; --warn-bg:#FBF0D9; --bad:#B03A2E; --bad-bg:#F8E3E0;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1817; --surface:#152321; --sunk:#1B2C2A; --ink:#E2EDEC; --muted:#93AAA7; --line:#2A3D3B;
+  --accent:#5BB5AE; --accent-ink:#06201E; --steel:#8BA8C2;
+  --good:#7CCB9A; --good-bg:#18352A; --warn:#E5B866; --warn-bg:#3A2E14; --bad:#F08A7E; --bad-bg:#3D1E1A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1817; --surface:#152321; --sunk:#1B2C2A; --ink:#E2EDEC; --muted:#93AAA7; --line:#2A3D3B;
+  --accent:#5BB5AE; --accent-ink:#06201E; --steel:#8BA8C2;
+  --good:#7CCB9A; --good-bg:#18352A; --warn:#E5B866; --warn-bg:#3A2E14; --bad:#F08A7E; --bad-bg:#3D1E1A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h2{font-size:1.45rem} h3{font-size:1.05rem}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:8px}
+.demobar{background:var(--warn-bg)}.demobar .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;padding-block:6px}
+.demobar .demo{background:transparent;padding:0}
+.admtag{font-family:var(--body);font-size:12px;font-weight:600;background:var(--sunk);color:var(--muted);padding:2px 8px;border-radius:999px;margin-left:4px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.brand svg{width:30px;height:20px}
+.seg{display:inline-flex;background:var(--sunk);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--muted);font:500 13px var(--body);padding:6px 12px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.spacer{flex:1}
+.demo{font-size:12px;color:var(--warn);background:var(--warn-bg);padding:4px 10px;border-radius:999px}
+button,.btn{font:600 14px var(--body);border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;cursor:pointer}
+.btn-p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-s{padding:5px 10px;font-size:13px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500;color:var(--muted)}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.muted{color:var(--muted)} .small{font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.p-good{background:var(--good-bg);color:var(--good)} .p-warn{background:var(--warn-bg);color:var(--warn)} .p-bad{background:var(--bad-bg);color:var(--bad)} .p-n{background:var(--sunk);color:var(--muted)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.r,th.r{text-align:right}
+/* public */
+.hero{background:linear-gradient(160deg,var(--accent),var(--steel));color:#fff;margin-top:0}
+.hero .wrap{padding-block:40px 34px;display:flex;flex-direction:column;gap:12px}
+.hero h1{font-size:clamp(2.6rem,10vw,4.2rem);font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1}
+.hero .sub{font-family:var(--display);font-size:clamp(1.15rem,3.5vw,1.5rem);font-weight:600;opacity:1}
+.hero p{max-width:56ch;font-size:1.05rem;opacity:.95}
+.price{font-family:var(--display);font-weight:800;font-size:1.6rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.fact{display:flex;gap:10px;align-items:flex-start}
+.fact b{display:block}
+.fact .ic{flex:none;width:34px;height:34px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;color:var(--accent)}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.day{flex:none;width:62px;border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;background:var(--surface);cursor:pointer;font-size:12px;color:var(--muted)}
+.day b{display:block;font-family:var(--display);font-size:1.2rem;color:var(--ink)}
+.day .f{font-weight:600}
+.day.full{background:var(--bad-bg);cursor:not-allowed}
+.day.full .f{color:var(--bad)}
+.day.few .f{color:var(--warn)} .day.ok .f{color:var(--good)}
+.day.sel{outline:2px solid var(--accent)}
+.sum{background:var(--sunk);border-radius:10px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
+.sum .tot{font-family:var(--display);font-weight:800;font-size:1.4rem;margin-left:auto}
+.err{color:var(--bad);font-size:14px}
+details{border-top:1px solid var(--line);padding-block:10px}
+details summary{cursor:pointer;font-weight:600}
+details ol,details ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.msg{white-space:pre-wrap;font-size:13.5px;border-radius:10px;padding:12px 14px;line-height:1.45}
+.wa{background:#DCF8C6;color:#102010;border-radius:10px 10px 10px 2px}
+.mail{background:var(--sunk)}
+.stack{display:flex;flex-direction:column;gap:18px;padding-block:22px 48px}
+/* admin */
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);padding-top:16px}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:8px 12px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.kpi .panel{gap:4px;padding:14px 16px}
+.kpi .v{font-family:var(--display);font-weight:800;font-size:1.5rem}
+.bal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.verdict{font-family:var(--display);font-size:1.2rem;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bikes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bike{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.bike b{font-family:var(--display)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .h{font-size:11px;text-align:center;color:var(--muted);text-transform:uppercase}
+.cal .c{border-radius:6px;padding:4px;min-height:44px;font-size:11px;background:var(--sunk)}
+.cal .c b{display:block;font-size:12px}
+.cal .c.u0{background:transparent}
+.cal .c.u1{background:var(--good-bg)} .cal .c.u2{background:var(--warn-bg)} .cal .c.u3{background:var(--bad-bg)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,20,20,.5);display:grid;place-items:center;z-index:20;padding:16px}
+.modal .box{background:var(--surface);border-radius:14px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.inv{background:#fff;color:#1b2a29;border:1px solid #d3dfde;border-radius:6px;padding:24px;font-size:13.5px;display:flex;flex-direction:column;gap:16px}
+.inv h3{font-size:1.5rem;color:#2C7C77}
+.inv table td,.inv table th{border-color:#d3dfde;color:#1b2a29}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:30}
+@media (prefers-reduced-motion:no-preference){.panel{transition:border-color .15s}}
+
+.narrow{max-width:720px}
+.steps{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);padding:4px 10px 4px 4px;border-radius:999px;background:var(--sunk)}
+.steps li span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface);font-weight:600;font-size:12px}
+.steps li.cur{color:var(--ink);font-weight:600}.steps li.cur span{background:var(--accent);color:var(--accent-ink)}
+.steps li.dn span{background:var(--good-bg);color:var(--good)}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mhead b{font-family:var(--display);font-size:1.1rem;text-transform:capitalize}
+.mcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mcal .h{font-size:11px;text-align:center;color:var(--muted);text-transform:uppercase;padding-bottom:2px}
+.md{padding:6px 2px;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:0;font-weight:500;min-height:48px;border:1px solid var(--line)}
+.md b{font-size:15px}.md span{font-size:11px;font-weight:600}
+.md.ok span{color:var(--good)}.md.few span{color:var(--warn)}.md.full{background:var(--bad-bg);border-color:transparent}.md.full span{color:var(--bad)}
+.md.past{opacity:.35;border-color:transparent;background:transparent}
+.md:disabled{cursor:not-allowed}
+.md.inr{background:var(--sunk);border-color:var(--accent)}
+.md.edge{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.md.edge span{color:var(--accent-ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.dot.ok{background:var(--good)}.dot.few{background:var(--warn)}.dot.full{background:var(--bad)}
+.choices{display:flex;flex-direction:column}
+.choice{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.choice>div:first-child{display:flex;flex-direction:column}
+.stp{display:flex;align-items:center;gap:12px}.stp b{font-family:var(--display);font-size:1.3rem;min-width:1.2em;text-align:center}
+.stp button{width:38px;height:38px;font-size:18px;padding:0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--sunk);border-radius:10px;padding:12px 14px}
+.bar .tot{font-family:var(--display);font-weight:800;font-size:1.5rem}
+.ovz{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.ovz dt{color:var(--muted);font-size:13px}.ovz dd{margin:0}
+.chk{flex-direction:row!important;gap:8px;align-items:flex-start;color:var(--ink)!important;font-weight:400!important}.chk input{width:auto;margin-top:3px}
+details ul{margin:8px 0 0;padding-left:20px}
+button:disabled{opacity:.45;cursor:not-allowed}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.tile{display:flex;gap:10px;align-items:flex-start;background:var(--sunk);border-radius:10px;padding:12px}
+.tile .ic{flex:none;width:34px;height:34px;border-radius:8px;background:var(--surface);display:grid;place-items:center;color:var(--accent)}
+.tile b{display:block;margin-bottom:2px}.big{font-family:var(--display);font-size:1.15rem;font-weight:600}
+.msteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.msteps li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.msteps li:last-child{border-bottom:0}
+.mn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:13px}
+.terms{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+
+.cta{align-self:flex-start;background:#fff;color:#1E5E5A;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;margin-top:4px}
+.cta:hover{background:#EAF4F3}
+.bookhead{display:flex;flex-direction:column;gap:4px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.bookhead h2{font-size:1.6rem}
+#bookf{scroll-margin-top:80px}
+
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.route{background:var(--sunk);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.route .rh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.route a{color:var(--accent);font-weight:600}
+.alert{border-color:var(--warn);background:var(--warn-bg)}
+.day-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+
+.walink{text-decoration:none;color:inherit;border:1px solid transparent}
+.walink:hover{border-color:#25D366}
+.walink .small{color:#128C4A;font-weight:600}
+.wa-ic{color:#25D366!important}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;font-weight:600;align-self:flex-start}
+.av h3{margin-top:14px;font-size:1rem}.av ol{margin:6px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+[hidden]{display:none!important}
+.kp{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.kp span{background:#2E7D4F;color:#fff;font-weight:700;font-size:13px;min-width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-variant-numeric:tabular-nums}.kp i{color:var(--muted);font-style:normal}
+
+.dag{display:flex;flex-direction:column;gap:8px;padding-top:4px}.dag+.dag{border-top:1px solid var(--line);padding-top:12px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.q{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.q.cur{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.q td{padding:4px 0;border:0}
+.korbar{height:10px;background:var(--sunk);border-radius:99px;overflow:hidden;margin-top:6px}.korbar i{display:block;height:100%;border-radius:99px}
+
+.kpd summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:14px}
+.kpl{list-style:none;margin:10px 0 0;padding:0;position:relative}
+.kpl::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:2px;background:#2E7D4F;opacity:.35}
+.kpl li{display:flex;align-items:center;gap:12px;padding:3px 0;position:relative}
+.kpl span{flex:none;width:32px;height:32px;border-radius:50%;background:#2E7D4F;color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.kpl li:not(.lab) span{width:26px;height:26px;margin:0 3px;font-size:12.5px}
+.kpl em{font-style:normal;font-weight:600;font-size:14px}
+
+.rlist,.ilist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.rlist li{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:4px}
+.rlist li.canc{opacity:.55}
+.rtop{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ramt{font-family:var(--display);font-weight:700;font-size:1.05rem;white-space:nowrap}
+.rmid{display:flex;flex-direction:column}
+.rbot{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.ilist li{border-top:1px solid var(--line);padding:10px 0;display:flex;align-items:center;gap:10px}
+.ilist li>div:first-child{flex:1;min-width:0;display:flex;flex-direction:column}
+.ilist li.wrapli{flex-wrap:wrap}.ilist li.wrapli select{width:auto}
+.btn-s.btn-p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tabs{scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}
+@media (max-width:640px){
+  input,select,textarea{font-size:16px}
+  .panel{padding:14px;border-radius:10px}
+  .stack{gap:14px;padding-block:16px 40px}
+  h2{font-size:1.3rem}
+  .btn-s{padding:7px 11px}
+  .modal{padding:0;align-items:end}.modal .box{border-radius:16px 16px 0 0;max-height:92vh;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  .grid.g3:has(>label),.grid.g2:has(>label){grid-template-columns:1fr 1fr}
+  .grid.g3>label:has(#k-oms),.grid.g3>label:has(#o-wat),.grid.g3>label:has(#vn-oms){grid-column:1/-1}
+  .kpi .v{font-size:1.35rem}
+  .verdict{font-size:1.1rem}
+}
+@media (max-width:380px){.grid.g3:has(>label),.grid.g2:has(>label){grid-template-columns:1fr}}
+
+.hero .wrap{padding-block:28px 24px;gap:6px}
+.hero .sub .price{font-size:1.2rem}
+.accs{padding:4px 18px;gap:0}
+.acc{border-top:1px solid var(--line);padding:0}
+.acc:first-child{border-top:0}
+.acc>summary{list-style:none;cursor:pointer;font-weight:600;font-size:1.02rem;padding:16px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-right:4px;transition:transform .15s}
+.acc[open]>summary::after{transform:rotate(-135deg)}
+.accb{padding-bottom:16px;display:flex;flex-direction:column;gap:10px}
+.route{gap:4px}
+.foot{text-align:center}
+.subseg{align-self:flex-start}
+.login{gap:12px}
+@media (prefers-reduced-motion:reduce){.acc>summary::after{transition:none}}
+
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.sum3{padding:6px 18px;gap:0}
+.srow{display:flex;justify-content:flex-start;align-items:center;gap:12px;padding:12px 0;border:0;border-radius:0;background:transparent;border-top:1px solid var(--line);text-align:left;width:100%;font:inherit;color:inherit}
+.srow:first-child{border-top:0}
+button.srow::after{content:"›";color:var(--muted);font-size:1.2rem;margin-left:6px}
+.srow b{text-align:right;margin-left:auto}
+.tabs button{flex:1 0 auto}
+.wabtn{display:flex;align-items:center;gap:10px;justify-content:center;background:#25D366;color:#06301A;font-weight:700;text-decoration:none;padding:12px 16px;border-radius:10px}
+.wabtn:hover{background:#1FBE5B}
+</style>
+</head><body>
+
+<header class="top"><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="14" r="5"/><circle cx="24" cy="14" r="5"/><path d="M6 14l6-9h8l4 9M12 5l3 9h-9M10 3h4"/></svg>KL Rentals</div>
+  <div class="spacer"></div>
+  <div class="seg" id="langseg" role="group" aria-label="Taal">
+    <button data-lang="nl" aria-pressed="true">NL</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="de" aria-pressed="false">DE</button>
+  </div>
+</div></header>
+
+<main id="app"></main>
+<div id="modal-root"></div>
+
+<script>
+const BIKES_ICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17L9 9h7l2.5 8M9 9l3 8h-6.5M8 6h3"/></svg>';
+const KEY_ICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg>';
+const CLOCK_ICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const EURO_ICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6a7 7 0 1 0 0 12M4 10h10M4 14h10"/></svg>';
+
+/* ---------- state ----------
+   Statische site: er is (nog) geen database. Een reservering wordt als WhatsApp-bericht
+   naar Lars of Karsten gestuurd; de kalender toont daarom altijd het totale aantal fietsen. */
+function seed(){return{
+  settings:{naam:'KL Rentals',adres:'Esweg 6',plaats:'Ruinen',kvk:'42069631',iban:'',email:'info@klrentals.nl',
+    prijs:35,helmPrijs:5,fietsen:6,helmen:2,ophalen:'08:00',terug:'20:00',lars:'06-21373426',karsten:'06-45641823'},
+  res:[]
+}}
+const S=seed();
+let mode='pub', lang='nl', form={start:'',end:'',fietsen:1,helmen:0,naam:'',email:'',tel:'',opm:'',akkoord:false}, done=null;
+/* ---------- helpers ---------- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'}).format(n||0);
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const today=ds(new Date());
+const nDays=(a,b)=>Math.round((pd(b)-pd(a))/864e5)+1;
+const LOC={nl:'nl-NL',en:'en-GB',de:'de-DE'};
+const fdate=(s,l)=>pd(s).toLocaleDateString(LOC[l||lang],{weekday:'short',day:'numeric',month:'short'});
+const flong=s=>pd(s).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
+const active=()=>S.res.filter(r=>r.status==='bevestigd');
+function usedOn(d,ignore){let f=0,h=0;active().forEach(r=>{if(r.id!==ignore&&r.start<=d&&d<=r.end){f+=+r.fietsen;h+=+r.helmen}});return{f,h}}
+const stdPrice=r=>nDays(r.start,r.end)*(r.fietsen*S.settings.prijs+r.helmen*S.settings.helmPrijs);
+const price=r=>(r.prijs!=null&&r.prijs!=='')?+r.prijs:stdPrice(r);
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+
+/* ---------- i18n ---------- */
+const T={
+nl:{tag:'Elektrische fietsen in Ruinen',intro:'Huur een Shimano Steps e-bike en ontdek Drenthe. Sleutels haalt u op bij de receptie van Hotel Kuik, de fietsen staan klaar in de fietsenstalling.',perday:'per dag per fiets',
+f1:'Online reserveren',f1t:'Kies uw dag(en) en het aantal fietsen.',f2:'Sleutels bij de receptie',f2t:'Bij de receptie van Hotel Kuik, Ruinen. De fietsen staan klaar in de stalling.',f3:'Ophalen en terugbrengen',f3t:'Ophalen vanaf {o} uur, terugbrengen vóór {t} uur.',f4:'Geen borg',f4t:'Gratis annuleren tot 24 uur vooraf. Helm: {h} per dag.',
+avail:'Beschikbaarheid',availt:'Vrije fietsen per dag. Tik op een dag om die als startdatum te kiezen.',free:'vrij',full:'vol',book:'Reserveren',from:'Van',to:'Tot en met',bikes:'Aantal fietsen',helmets:'Helmen',helmNote:'{n} beschikbaar',name:'Naam',email:'E-mail',phone:'Telefoon (mobiel)',note:'Opmerking (optioneel)',agree:'Ik ga akkoord met de algemene voorwaarden van KL Rentals, waaronder: gebruik is voor eigen risico, ik ben aansprakelijk voor schade en diefstal, en gratis annuleren kan tot 24 uur voor de huurdag.',days:'dag(en)',total:'Totaal',submit:'Verder naar WhatsApp',
+e_dates:'Kies een geldige begin- en einddatum.',e_past:'De startdatum ligt in het verleden.',e_long:'Reserveer maximaal 14 dagen achter elkaar.',e_full:'Op {d} zijn er nog {f} fiets(en) en {h} helm(en) vrij.',e_fields:'Vul naam, e-mail en telefoon in.',e_agree:'Ga akkoord met de voorwaarden.',
+manual:'Handleiding e-bike',terms:'Voorwaarden',contact:'Vragen? Stuur ons een WhatsApp',done:'Nog één stap: verstuur uw aanvraag',donet:'Stuur uw reservering met één tik via WhatsApp naar Lars of Karsten. Het bericht staat al klaar. U krijgt zo snel mogelijk een bevestiging terug.',sendto:'Stuur naar',ref:'Reserveringsnummer',again:'Nog een reservering maken',
+pay:'Betalen',payt:'Maak {b} over naar {iban} t.n.v. KL Rentals, met omschrijving {id}. Lukt dat niet? Dan kunt u ook betalen bij het ophalen.'},
+en:{tag:'Electric bikes in Ruinen',intro:'Rent a Shimano Steps e-bike and explore Drenthe. Pick up the keys at the Hotel Kuik reception; the bikes are waiting in the bike shed.',perday:'per day per bike',
+f1:'Book online',f1t:'Choose your day(s) and number of bikes.',f2:'Keys at reception',f2t:'At the Hotel Kuik reception in Ruinen. The bikes are ready in the bike shed.',f3:'Pick-up and return',f3t:'Pick up from {o}, return before {t}.',f4:'No deposit',f4t:'Free cancellation up to 24 hours ahead. Helmet: {h} per day.',
+avail:'Availability',availt:'Free bikes per day. Tap a day to make it your start date.',free:'free',full:'full',book:'Book',from:'From',to:'Until (incl.)',bikes:'Number of bikes',helmets:'Helmets',helmNote:'{n} available',name:'Name',email:'Email',phone:'Phone (mobile)',note:'Note (optional)',agree:'I accept the KL Rentals terms and conditions, including: use is at my own risk, I am liable for damage and theft, and free cancellation is possible up to 24 hours before the rental day.',days:'day(s)',total:'Total',submit:'Continue to WhatsApp',
+e_dates:'Choose a valid start and end date.',e_past:'The start date is in the past.',e_long:'Book at most 14 days in a row.',e_full:'On {d} only {f} bike(s) and {h} helmet(s) are free.',e_fields:'Fill in name, email and phone.',e_agree:'Please accept the terms.',
+manual:'E-bike manual',terms:'Terms',contact:'Questions? Send us a WhatsApp',done:'One more step: send your request',donet:'Send your booking to Lars or Karsten via WhatsApp with one tap. The message is ready. You will get a confirmation back as soon as possible.',sendto:'Send to',ref:'Booking number',again:'Make another booking',
+pay:'Payment',payt:'Transfer {b} to {iban} (KL Rentals), reference {id}. Not possible? You can also pay at pick-up.'}};
+const t=(k,v={})=>T[lang][k].replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
+
+const MANUAL={
+nl:[['Waar vindt u de fietsen?',['Haal de sleutels op bij de receptie van Hotel Kuik.','De fietsen staan klaar in de fietsenstalling van Hotel Kuik.','De fietsen zijn blauw-grijs, zodat u ze makkelijk herkent.']],
+['Display aan- en uitzetten',['Houd de aan/uit-knop ingedrukt tot het Shimano Steps-logo verschijnt.','Zet het display aan vóór u gaat fietsen; aanzetten tijdens het fietsen geeft een foutmelding.','Is het logo weg? Dan kunt u veilig opstappen.']],
+['Ondersteuningsstand kiezen',['Links van de bel zitten de knoppen voor de ondersteuning.','Kies de stand die voor u prettig voelt.']],
+['Zadelhoogte',['Open het clipje aan de zadelpen, zet het zadel op de juiste hoogte en sluit het clipje weer.']],
+['Extra knoppen op het display',['Linkerknop: verlichting aan/uit.','Rechterknop: statistieken, zoals de gereden afstand.']],
+['Terugbrengen',['Zet de fiets terug in de stalling, op slot.','Lever de sleutels in bij de receptie, vóór {t} uur.']],
+['Vragen of pech?',['Lars: {l}','Karsten: {k}']]],
+en:[['Where are the bikes?',['Collect the keys at the Hotel Kuik reception.','The bikes are ready in the Hotel Kuik bike shed.','They are blue-grey, so they are easy to spot.']],
+['Display on and off',['Hold the power button until the Shimano Steps logo appears.','Switch the display on before you start riding; switching it on while riding gives an error.','Once the logo disappears you can ride off.']],
+['Assist level',['The assist buttons are to the left of the bell.','Pick the level that feels comfortable.']],
+['Saddle height',['Open the clip on the seat post, set the height and close the clip again.']],
+['Extra display buttons',['Left button: lights on/off.','Right button: statistics such as distance.']],
+['Returning',['Put the bike back in the shed and lock it.','Return the keys to reception before {t}.']],
+['Questions or a breakdown?',['Lars: {l}','Karsten: {k}']]]};
+function manualHTML(l){const s=S.settings;return MANUAL[l].map(([h,items])=>`<details><summary>${esc(h)}</summary><ul>${items.map(i=>`<li>${esc(i.replace('{t}',s.terug).replace('{l}',s.lars).replace('{k}',s.karsten))}</li>`).join('')}</ul></details>`).join('')}
+
+/* ---------- messages ---------- */
+function waMsg(r){return `🚲 Reserveringsaanvraag KL Rentals
+Nr: ${r.id}
+Naam: ${r.naam}
+Tel: ${r.tel}
+E-mail: ${r.email}${r.kamer?'\nHotelgast: kamer '+r.kamer:''}
+Datum: ${fdate(r.start,'nl')}${r.end!==r.start?' t/m '+fdate(r.end,'nl'):''} (${nDays(r.start,r.end)} dag)
+Fietsen: ${r.fietsen} · Helmen: ${r.helmen}
+Bedrag: ${eur(price(r))}
+Taal: ${r.lang.toUpperCase()}${r.opm?'\nOpmerking: '+r.opm:''}`}
+function mailMsg(r){const s=S.settings,iban=s.iban||'[IBAN volgt]';
+if(r.lang==='de')return `Betreff: Buchung bestätigt ${r.id} – KL Rentals
+
+Guten Tag ${r.naam},
+
+vielen Dank für Ihre Buchung!
+
+Datum: ${fdate(r.start,'de')}${r.end!==r.start?' – '+fdate(r.end,'de'):''}
+Räder: ${r.fietsen} · Helme: ${r.helmen}
+Gesamt: ${eur(price(r))}
+
+Abholung: Schlüssel an der Rezeption von Hotel Kuik, ab ${s.ophalen} Uhr. Die Räder stehen im Fahrradschuppen von Hotel Kuik bereit.
+
+Bezahlung: bitte ${eur(price(r))} an ${iban} (KL Rentals) überweisen, Verwendungszweck ${r.id}. Bezahlen bei der Abholung ist auch möglich.
+Kostenlose Stornierung bis 24 Stunden vor dem Miettag.
+
+Die Anleitung für das E-Bike und die Allgemeinen Bedingungen finden Sie im Anhang.
+Fragen? Lars ${s.lars} · Karsten ${s.karsten} (auch WhatsApp)
+
+Viel Spaß beim Radfahren!
+KL Rentals`;
+if(r.lang==='en')return `Subject: Booking confirmed ${r.id} – KL Rentals
+
+Dear ${r.naam},
+
+Thank you for your booking!
+
+Date: ${fdate(r.start,'en')}${r.end!==r.start?' – '+fdate(r.end,'en'):''}
+Bikes: ${r.fietsen} · Helmets: ${r.helmen}
+Total: ${eur(price(r))}
+
+Pick-up: collect the keys at the Hotel Kuik reception from ${s.ophalen}. The bikes are ready in the Hotel Kuik bike shed.
+
+Payment: transfer ${eur(price(r))} to ${iban} (KL Rentals), reference ${r.id}. You can also pay at pick-up.
+Free cancellation up to 24 hours before your rental day.
+
+The e-bike manual and the terms and conditions are attached.
+Questions? Lars ${s.lars} · Karsten ${s.karsten} (also WhatsApp)
+
+Enjoy your ride!
+KL Rentals`;
+return `Onderwerp: Reservering bevestigd ${r.id} – KL Rentals
+
+Beste ${r.naam},
+
+Bedankt voor uw reservering!
+
+Datum: ${fdate(r.start,'nl')}${r.end!==r.start?' t/m '+fdate(r.end,'nl'):''}
+Fietsen: ${r.fietsen} · Helmen: ${r.helmen}
+Totaal: ${eur(price(r))}
+
+Ophalen: haal de sleutels op bij de receptie van Hotel Kuik, vanaf ${s.ophalen} uur. De fietsen staan klaar in de fietsenstalling van Hotel Kuik.
+
+Betalen: maak ${eur(price(r))} over naar ${iban} t.n.v. KL Rentals, onder vermelding van ${r.id}. Betalen bij het ophalen kan ook.
+Gratis annuleren tot 24 uur voor de huurdag.
+
+De handleiding van de e-bike en de algemene voorwaarden zitten als bijlage bij deze mail.
+Vragen? Lars ${s.lars} · Karsten ${s.karsten} (ook WhatsApp)
+
+Veel fietsplezier!
+KL Rentals`}
+
+/* ---------- public ---------- */
+Object.assign(T.nl,{s1:'Fietsen en datum',s2:'Fietsen',s3:'Gegevens',s4:'Controleren',q1:'Hoeveel fietsen en wanneer?',q1t:'Kies het aantal fietsen en tik op een dag. Meerdere dagen? Tik ook op de laatste dag.',q2:'Hoeveel fietsen en helmen?',q3:'Uw gegevens',q4:'Klopt alles?',next:'Volgende',back:'Terug',chosen:'Gekozen',none:'Nog geen datum gekozen',maxb:'Nog {n} fiets(en) vrij op deze dag(en)',maxh:'Nog {n} helm(en) vrij',per:'per dag',info:'Goed om te weten',pickup:'Ophalen en terugbrengen',pickupt:'Haal de sleutels op bij de receptie van Hotel Kuik (Ruinen), vanaf {o} uur. De fietsen staan klaar in de fietsenstalling van het hotel.',when:'Wanneer',lfree:'vrij',lfew:'bijna vol',lfull:'vol',lno:'vol',cta:'Reserveer hier direct online',bookh:'Reserveer hier uw e-bike',bookt:'Kies uw dag en fietsen; uw aanvraag gaat via WhatsApp naar ons en u krijgt snel een bevestiging.',room:'Kamernummer (alleen als u in Hotel Kuik verblijft)'});
+Object.assign(T.en,{s1:'Bikes and date',s2:'Bikes',s3:'Details',s4:'Check',q1:'How many bikes, and when?',q1t:'Choose the number of bikes and tap a day. Several days? Also tap the last day.',q2:'How many bikes and helmets?',q3:'Your details',q4:'Is everything correct?',next:'Next',back:'Back',chosen:'Selected',none:'No date selected yet',maxb:'{n} bike(s) free on these day(s)',maxh:'{n} helmet(s) free',per:'per day',info:'Good to know',pickup:'Pick-up and return',pickupt:'Collect the keys at the Hotel Kuik reception (Ruinen) from {o}. The bikes are ready in the hotel bike shed.',when:'When',lfree:'free',lfew:'almost full',lfull:'full',lno:'full',cta:'Book online right here',bookh:'Book your e-bike here',bookt:'Choose your day and bikes; your request reaches us via WhatsApp and you get a quick confirmation.',room:'Room number (only if you stay at Hotel Kuik)'});
+T.de={tag:'Elektrofahrräder in Ruinen',perday:'pro Tag pro Rad',name:'Name',email:'E-Mail',phone:'Telefon (Handy)',note:'Bemerkung (optional)',bikes:'Anzahl Räder',helmets:'Helme',
+agree:'Ich akzeptiere die Allgemeinen Bedingungen von KL Rentals, u. a.: Nutzung auf eigenes Risiko, ich hafte für Schäden und Diebstahl, kostenlose Stornierung bis 24 Stunden vor dem Miettag.',days:'Tag(e)',total:'Gesamt',submit:'Weiter zu WhatsApp',
+e_dates:'Bitte ein gültiges Datum wählen.',e_past:'Das Startdatum liegt in der Vergangenheit.',e_long:'Höchstens 14 Tage am Stück buchen.',e_full:'Am {d} sind nur noch {f} Rad/Räder und {h} Helm(e) frei.',e_fields:'Bitte Name, E-Mail und Telefon ausfüllen.',e_agree:'Bitte die Bedingungen akzeptieren.',
+manual:'Anleitung E-Bike',terms:'Bedingungen',contact:'Fragen? Schreiben Sie uns per WhatsApp',done:'Noch ein Schritt: Anfrage senden',donet:'Senden Sie Ihre Buchung mit einem Tipp per WhatsApp an Lars oder Karsten. Die Nachricht ist schon fertig. Sie bekommen so schnell wie möglich eine Bestätigung.',sendto:'Senden an',again:'Noch eine Buchung',
+payt:'Bitte überweisen Sie {b} an {iban} (KL Rentals), Verwendungszweck {id}. Geht das nicht? Dann können Sie auch bei der Abholung bezahlen.',
+s1:'Räder und Datum',s3:'Ihre Daten',s4:'Prüfen',q1:'Wie viele Räder und wann?',q1t:'Wählen Sie die Anzahl Räder und tippen Sie auf einen Tag. Mehrere Tage? Tippen Sie auch auf den letzten Tag.',q3:'Ihre Daten',q4:'Stimmt alles?',next:'Weiter',back:'Zurück',none:'Noch kein Datum gewählt',per:'pro Tag',info:'Gut zu wissen',
+pickupt:'Holen Sie die Schlüssel an der Rezeption von Hotel Kuik (Ruinen) ab, ab {o} Uhr. Die Räder stehen im Fahrradschuppen des Hotels bereit.',
+when:'Wann',lfree:'frei',lfew:'fast voll',lfull:'voll',cta:'Hier direkt online buchen',bookh:'Buchen Sie hier Ihr E-Bike',bookt:'Wählen Sie Tag und Räder; Ihre Anfrage geht per WhatsApp an uns und Sie bekommen schnell eine Bestätigung.',room:'Zimmernummer (nur wenn Sie im Hotel Kuik wohnen)'};
+let step=1, calM=today.slice(0,7), pickEnd=false, openAcc='';
+const L=()=>LOC[lang];
+const tr=(nl,en,de)=>lang==='de'?de:lang==='en'?en:nl;
+function freeRange(a,b){let f=99,h=99;for(let d=a;d<=b;d=addD(d,1)){const u=usedOn(d);f=Math.min(f,S.settings.fietsen-u.f);h=Math.min(h,S.settings.helmen-u.h)}return{f,h}}
+function rangeTxt(){const f=form;if(!f.start)return t('none');const n=nDays(f.start,f.end);return fdate(f.start)+(f.end!==f.start?' – '+fdate(f.end):'')+` · ${n} ${t('days')}`}
+function monthCal(){const s=S.settings,[y,m]=calM.split('-').map(Number),first=new Date(y,m-1,1),off=(first.getDay()+6)%7,dim=new Date(y,m,0).getDate();
+  const wd=Array.from({length:7},(_,i)=>new Date(2024,0,1+i).toLocaleDateString(L(),{weekday:'short'}));
+  let h=`<div class="mhead"><button type="button" class="btn-s" data-mon="-1" ${calM<=today.slice(0,7)?'disabled':''} aria-label="Vorige maand">‹</button><b>${first.toLocaleDateString(L(),{month:'long',year:'numeric'})}</b><button type="button" class="btn-s" data-mon="1" aria-label="Volgende maand">›</button></div><div class="mcal">`+wd.map(x=>`<div class="h">${x}</div>`).join('');
+  for(let i=0;i<off;i++)h+='<div></div>';
+  for(let d=1;d<=dim;d++){const ds_=`${calM}-${String(d).padStart(2,'0')}`,past=ds_<today,fr=s.fietsen-usedOn(ds_).f;
+    const need=form.fietsen,cls=past?'past':fr<need?'full':fr-need<=1?'few':'ok',inR=form.start&&ds_>=form.start&&ds_<=form.end,edge=ds_===form.start||ds_===form.end;
+    h+=`<button type="button" class="md ${cls} ${inR?'inr':''} ${edge?'edge':''}" data-day="${ds_}" ${past||fr<need?'disabled':''}><b>${d}</b><span>${past?'':fr<need?t('lfull'):fr}</span></button>`}
+  return h+`</div><div class="legend small muted"><span><i class="dot ok"></i>${t('lfree')}</span><span><i class="dot few"></i>${t('lfew')}</span><span><i class="dot full"></i>${t('lfull')}</span><span>${tr('getal = vrije fietsen','number = bikes free','Zahl = freie Räder')}</span></div>`}
+function stepper(id,val,max){return `<div class="stp"><button type="button" class="btn-s" data-stp="${id}|-1" ${val<=(id==='fietsen'?1:0)?'disabled':''} aria-label="min">−</button><b class="num">${val}</b><button type="button" class="btn-s" data-stp="${id}|1" ${val>=max?'disabled':''} aria-label="plus">+</button></div>`}
+const PHONE_ICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+const RETURN_ICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></svg>';
+const fillS=x=>x.replace('{o}',S.settings.ophalen).replace('{t}',S.settings.terug);
+const STEPS={
+nl:[['Sleutels ophalen','Bij de receptie van Hotel Kuik, vanaf {o} uur.'],['Fiets pakken','De blauw-grijze fietsen staan in de fietsenstalling van Hotel Kuik.'],['Zadel op hoogte','Open het clipje aan de zadelpen, zet het zadel goed en sluit het clipje.'],['Display aanzetten','Houd de aan/uit-knop ingedrukt tot het Shimano Steps-logo verschijnt. Doe dit vóór u gaat fietsen, anders krijgt u een foutmelding.'],['Ondersteuning kiezen','Met de knoppen links van de bel kiest u hoeveel de motor helpt.'],['Licht en kilometers','Linkerknop naast aan/uit: licht aan/uit. Rechterknop: afstand en andere gegevens.']],
+de:[['Schlüssel abholen','An der Rezeption von Hotel Kuik, ab {o} Uhr.'],['Rad holen','Die blaugrauen Räder stehen im Fahrradschuppen von Hotel Kuik.'],['Sattelhöhe','Klemme an der Sattelstütze öffnen, Sattel einstellen und Klemme wieder schließen.'],['Display einschalten','Ein/Aus-Taste gedrückt halten, bis das Shimano-Steps-Logo erscheint. Bitte vor dem Losfahren einschalten, sonst gibt es eine Fehlermeldung.'],['Unterstützung wählen','Mit den Tasten links neben der Klingel wählen Sie, wie stark der Motor hilft.'],['Licht und Kilometer','Linke Taste neben Ein/Aus: Licht an/aus. Rechte Taste: Strecke und weitere Daten.']],
+en:[['Collect the keys','At the Hotel Kuik reception, from {o}.'],['Get your bike','The blue-grey bikes are in the Hotel Kuik bike shed.'],['Saddle height','Open the clip on the seat post, set the height and close the clip.'],['Switch on the display','Hold the power button until the Shimano Steps logo appears. Do this before you start riding, or you will get an error.'],['Choose assist level','Use the buttons left of the bell to set how much the motor helps.'],['Lights and distance','Left button next to power: lights on/off. Right button: distance and other stats.']]};
+const ROUTES=[
+{t:['Nationaal Park Dwingelderveld','Dwingelderveld National Park','Nationalpark Dwingelderveld'],km:'± 30 km',tijd:['± 1¾ uur','± 1¾ hrs','± 1¾ Std.'],kp:[['53',['Start: Brink van Ruinen','Start: the Brink, Ruinen','Start: Brink in Ruinen']],['82'],['55'],['56'],['57'],['83'],['43'],['44',['Pauze bij De Boslounge (Spier)','Break at De Boslounge (Spier)','Pause an der Boslounge (Spier)']],['43',['Zelfde weg terug naar 43','Same way back to 43','Gleicher Weg zurück zu 43']],['32'],['58'],['59'],['54'],['53',['Finish: terug op de Brink','Finish: back at the Brink','Ziel: zurück an der Brink']]],
+ x:['Een rondje door heide, bos en veen. Volg de knooppunten hieronder van boven naar beneden.','A loop through heath, forest and bog. Follow the junctions below from top to bottom.','Eine Runde durch Heide, Wald und Moor. Folgen Sie den Knotenpunkten unten von oben nach unten.'],
+ l:['Meer over de route','More about the route','Mehr zur Route'],u:'https://www.nationaalpark-dwingelderveld.nl/beleef-nationaal-park/fietsen'},
+{t:['Heerlijkheid Ruinen','Heerlijkheid Ruinen route','Heerlijkheid-Ruinen-Route'],km:'45 km',tijd:['± 2½ uur','± 2½ hrs','± 2½ Std.'],
+ kp:[['53',['Start: Brink van Ruinen','Start: the Brink, Ruinen','Start: Brink in Ruinen']],['85'],['76'],['41'],['91'],['77'],['93'],['84'],['75'],['29'],['69'],['68'],['66'],['67'],['60'],['83'],['3'],['26'],['53',['Finish: terug op de Brink','Finish: back at the Brink','Ziel: zurück an der Brink']]],
+ x:['Langs de Mariakerk van Ruinen, door Boswachterij Ruinen en over het Echtenerzand met jeneverbessen. Verder Huize Echten, oude boerderijen in Ruinerwold en een laan met duizend perenbomen.','Past the Mariakerk in Ruinen, through the Ruinen forest and across the Echtenerzand with its junipers. Also Huize Echten, old farmhouses in Ruinerwold and an avenue of a thousand pear trees.','Vorbei an der Mariakerk in Ruinen, durch die Boswachterij Ruinen und über das Echtenerzand mit Wacholdern. Außerdem Huize Echten, alte Bauernhöfe in Ruinerwold und eine Allee mit tausend Birnbäumen.'],
+ l:['Meer over de route','More about the route','Mehr zur Route'],u:'https://www.drenthe.nl/fietsen-wandelen/routes/2437609343/heerlijkheid-ruinen'},
+{t:['Rondje Hunebedden','Dolmen loop','Hünengräber-Runde'],km:'49 km',tijd:['± 2¾ uur','± 2¾ hrs','± 2¾ Std.'],
+ x:['Start bij knooppunt 53 op de Brink. Via Rheebruggen naar Uffelte en Havelte, langs meerdere hunebedden en de rand van het Holtingerveld. Terug door de Dwingelderbossen en over de Anserdennen, met het Theehuis als pauzeplek.','Start at junction 53 on the Brink. Via Rheebruggen to Uffelte and Havelte, past several dolmens and the edge of the Holtingerveld. Back through the Dwingeloo woods and over the Anserdennen, with the tea house for a break.','Start am Knotenpunkt 53 auf der Brink. Über Rheebruggen nach Uffelte und Havelte, vorbei an mehreren Hünengräbern und am Rand des Holtingerveld. Zurück durch die Dwingelderbossen und über die Anserdennen, mit dem Teehaus als Pause.'],
+ l:['Knooppunten en kaart','Junctions and map','Knotenpunkte und Karte'],u:'https://www.nederlandfietsland.nl/fietsroute/fietsroute-rondje-hunebedden/'},
+{t:['Holtveenroute (ANWB)','Holtveen route (ANWB)','Holtveen-Route (ANWB)'],km:'36 km',tijd:['± 2 uur','± 2 hrs','± 2 Std.'],
+ x:['Start bij het Oriëntatiecentrum in Spier, bij knooppunt 44 van de Dwingelderveld-route. Langs het Holtveen, de Kraloër en Dwingelose Heide, de jeneverbessen op het Lheebroekerzand en de schaapskudde van Ruinen.','Starts at the visitor point in Spier, at junction 44 of the Dwingelderveld route. Past the Holtveen, the Kraloo and Dwingeloo heaths, the junipers on the Lheebroekerzand and the Ruinen sheep flock.','Start am Orientierungszentrum in Spier, bei Knotenpunkt 44 der Dwingelderveld-Route. Am Holtveen vorbei, über die Kraloër und Dwingeloer Heide, zu den Wacholdern auf dem Lheebroekerzand und der Schafherde von Ruinen.'],
+ l:['Bekijk bij de ANWB','View at ANWB','Bei der ANWB ansehen'],u:'https://www.anwb.nl/fietsroutes/routes/holtveenroute'}];
+const WA_ICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>';
+const waLink=nr=>{let d=String(nr).replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='31'+d.slice(1);return 'https://wa.me/'+d};
+const AV=[
+['Artikel 1 – Partijen',['Verhuurder: KL Rentals, een vennootschap onder firma van Lars en Karsten, KvK {kvk}.','Huurder: de persoon die een reservering maakt, en iedereen die met de gehuurde fiets(en) rijdt. De huurder die reserveert is ook verantwoordelijk voor de andere gebruikers in zijn of haar groep.']],
+['Artikel 2 – Toepasselijkheid',['Deze voorwaarden gelden voor iedere reservering en huur bij KL Rentals.','Met het maken van een reservering gaat de huurder akkoord met deze voorwaarden.']],
+['Artikel 3 – Reservering en betaling',['Een reservering is definitief zodra de huurder de bevestiging van KL Rentals ontvangt, per WhatsApp of e-mail.','De huurprijs staat in de bevestiging. Betaling gebeurt vooraf via overboeking of Tikkie, of uiterlijk bij het ophalen.','Er wordt geen borg gevraagd.']],
+['Artikel 4 – Annuleren',['Annuleren is kosteloos tot 24 uur voor het begin van de huurdag.','Bij annuleren binnen 24 uur, of als de huurder niet komt, is de volledige huurprijs verschuldigd.','Later ophalen of eerder terugbrengen geeft geen recht op (gedeeltelijke) terugbetaling.','KL Rentals mag een reservering annuleren bij overmacht, zoals een defecte fiets of extreem weer. De huurder krijgt dan het betaalde bedrag volledig terug; verdere vergoeding is uitgesloten.']],
+['Artikel 5 – Ophalen en terugbrengen',['De sleutels worden opgehaald bij de receptie van Hotel Kuik vanaf {o} uur. De fietsen staan in de fietsenstalling van Hotel Kuik.','De fiets moet vóór {t} uur op de laatste huurdag terug zijn in de stalling, op slot, met de sleutels ingeleverd bij de receptie.','Bij te laat terugbrengen wordt per begonnen dag de dagprijs per fiets in rekening gebracht.']],
+['Artikel 6 – Controle bij ophalen',['De huurder controleert de fiets voor vertrek op zichtbare schade en gebreken en meldt die direct via WhatsApp aan KL Rentals, liefst met een foto.','Zonder melding voor vertrek geldt dat de huurder de fiets in goede staat heeft ontvangen.']],
+['Artikel 7 – Gebruik van de fiets',['De minimumleeftijd om zelfstandig een e-bike te huren en te berijden is 16 jaar. Kinderen jonger dan 16 rijden alleen onder toezicht van een volwassen huurder.','De huurder gebruikt de fiets als een goed huurder, houdt zich aan de verkeersregels en rijdt niet onder invloed van alcohol, drugs of medicijnen die de rijvaardigheid beïnvloeden.','Het is niet toegestaan de fiets door te verhuren, uit te lenen aan derden buiten de eigen groep, mee te nemen in of op een ander voertuig zonder toestemming, of te gebruiken voor wedstrijden of ruw terrein.','De huurder zet de fiets bij iedere stop op slot, ook bij korte stops, en laat de sleutel nooit in of op de fiets achter.']],
+['Artikel 8 – Helm en veiligheid',['Het dragen van een helm wordt aangeraden. Een helm is te huur zolang de voorraad strekt.','Deelname aan het verkeer en het gebruik van de fiets zijn volledig voor eigen risico van de huurder.']],
+['Artikel 9 – Schade, verlies en diefstal',['De huurder is aansprakelijk voor alle schade aan, en verlies of diefstal van, de fiets, accu, sleutels, helm en andere toebehoren tijdens de huurperiode, ook als die door een andere gebruiker uit de groep is veroorzaakt. Normale slijtage valt hier niet onder.','De huurder meldt schade, verlies of diefstal direct via WhatsApp aan KL Rentals.','Bij diefstal doet de huurder direct aangifte bij de politie en levert hij of zij de sleutels en een kopie van de aangifte in. Zonder sleutels of aangifte betaalt de huurder de volledige vervangingswaarde van de fiets.','De kosten van reparatie of vervanging (dagwaarde, inclusief arbeid) worden aan de huurder doorberekend. Een verloren sleutel kost de huurder de kosten van een nieuwe sleutel of een nieuw slot.']],
+['Artikel 10 – Pech onderweg',['Bij pech neemt de huurder contact op met KL Rentals via WhatsApp. De huurder voert zelf geen reparaties uit.','Pech door normale slijtage komt voor rekening van KL Rentals. Pech door verkeerd gebruik of schade komt voor rekening van de huurder, inclusief eventuele ophaalkosten.']],
+['Artikel 11 – Aansprakelijkheid van KL Rentals',['Gebruik van de fiets is voor eigen risico van de huurder. KL Rentals is niet aansprakelijk voor letsel, ongevallen, vertraging, of verlies of schade aan persoonlijke eigendommen van de huurder of derden, behalve bij opzet of grove nalatigheid van KL Rentals.','Als KL Rentals toch aansprakelijk is, is die aansprakelijkheid beperkt tot het bedrag dat de verzekering van KL Rentals uitkeert, en bij gebreke daarvan tot de huurprijs van de betreffende reservering.','De huurder vrijwaart KL Rentals voor aanspraken van derden die voortkomen uit het gebruik van de fiets door de huurder of zijn of haar groep.','Verkeersboetes en andere boetes tijdens de huurperiode zijn voor rekening van de huurder.']],
+['Artikel 12 – Hotel Kuik',['Hotel Kuik geeft namens KL Rentals de sleutels uit en biedt ruimte in de fietsenstalling. Hotel Kuik is geen partij bij de huurovereenkomst en is niet aansprakelijk voor de huur, de fiets of het gebruik ervan.']],
+['Artikel 13 – Privacy',['KL Rentals gebruikt de gegevens van de huurder alleen voor de reservering, de betaling en de administratie, en deelt ze niet met anderen, behalve naam en huurdatum met Hotel Kuik voor de sleuteluitgifte. E-mailadres en telefoonnummer worden 14 dagen na de (eerste) huurdag gewist. Zie de privacyverklaring.']],
+['Artikel 14 – Klachten en toepasselijk recht',['Klachten meldt de huurder binnen 7 dagen na de huurperiode via WhatsApp of e-mail.','Op iedere huurovereenkomst is Nederlands recht van toepassing.']]];
+const PRIV=[
+['Wie zijn wij','KL Rentals (vof van Lars en Karsten, KvK {kvk}) verhuurt e-bikes vanuit Hotel Kuik in Ruinen. Wij zijn verantwoordelijk voor uw gegevens.'],
+['Welke gegevens','Bij een reservering vragen we uw naam, e-mailadres, mobiele nummer, de huurdata en het aantal fietsen en helmen. Als u in Hotel Kuik verblijft ook uw kamernummer, en eventueel een opmerking. Meer niet.'],
+['Waarvoor','Om uw reservering uit te voeren: u een bevestiging sturen, de sleutels klaar laten leggen, contact opnemen bij vragen of pech, en de betaling en administratie te regelen.'],
+['Met wie delen we het','Alleen uw naam en de huurdatum geven we door aan de receptie van Hotel Kuik, zodat zij u de sleutels kunnen geven. Uw aanvraag gaat via WhatsApp rechtstreeks naar Lars of Karsten; de website zelf slaat geen gegevens op. We verkopen of delen uw gegevens nooit voor reclame.'],
+['Hoe lang','Uw e-mailadres, telefoonnummer en opmerking wissen we automatisch 14 dagen na uw (eerste) huurdag. Uw naam, de huurdata en het bedrag bewaren we 7 jaar, omdat de Belastingdienst dat verplicht voor de administratie.'],
+['Beveiliging','Alleen Lars en Karsten kunnen de reserveringen inzien.'],
+['Uw rechten','U mag altijd vragen welke gegevens we van u hebben, en vragen om ze aan te passen of te wissen (voor zover we ze niet wettelijk moeten bewaren). Stuur daarvoor een WhatsApp of e-mail. Heeft u een klacht, dan kunt u ook terecht bij de Autoriteit Persoonsgegevens.']];
+function privHTML(){const s=S.settings;return `<h2>Privacyverklaring KL Rentals</h2>${lang!=='nl'?`<p class="small"><b>${tr('','This privacy statement is only available in Dutch.','Diese Datenschutzerklärung gibt es nur auf Niederländisch.')}</b></p>`:''}
+  <div class="av">${PRIV.map(([h,x])=>`<h3>${esc(h)}</h3><p class="small">${esc(x.replace('{kvk}',s.kvk))}</p>`).join('')}</div>
+  <p class="small muted">Versie november 2026</p><button class="btn" data-close="1" style="align-self:flex-start">${tr('Sluiten','Close','Schließen')}</button>`}
+function avHTML(){const s=S.settings,f=x=>esc(x.replace('{kvk}',s.kvk).replace('{o}',s.ophalen).replace('{t}',s.terug));
+  return `<h2>Algemene voorwaarden KL Rentals</h2>${lang!=='nl'?`<p class="small"><b>${tr('','These terms are only available in Dutch. The Dutch text applies.','Diese Bedingungen gibt es nur auf Niederländisch. Es gilt der niederländische Text.')}</b></p>`:''}
+  <div class="av">${AV.map(([h,items])=>`<h3>${esc(h)}</h3><ol>${items.map(i=>`<li>${f(i)}</li>`).join('')}</ol>`).join('')}</div>
+  <p class="small muted">Versie november 2026</p><button class="btn" data-close="1" style="align-self:flex-start">${tr('Sluiten','Close','Schließen')}</button>`}
+function infoTiles(){const s=S.settings;
+  return [[KEY_ICON,tr('Ophalen','Pick-up','Abholen'),tr(`Sleutels bij de receptie van Hotel Kuik, vanaf ${s.ophalen} uur. De fietsen staan in de fietsenstalling van het hotel.`,`Keys at the Hotel Kuik reception, from ${s.ophalen}. Bikes are in the hotel bike shed.`,`Schlüssel an der Rezeption von Hotel Kuik, ab ${s.ophalen} Uhr. Die Räder stehen im Fahrradschuppen des Hotels.`)],
+  [EURO_ICON,tr('Betalen','Payment','Bezahlen'),tr('Via overboeking na het reserveren, of bij het ophalen. Geen borg.','By bank transfer after booking, or at pick-up. No deposit.','Per Überweisung nach der Buchung oder bei der Abholung. Keine Kaution.')]]
+  .map(([ic,h,x])=>`<div class="tile"><span class="ic">${ic}</span><div><b>${h}</b><p class="small">${x}</p></div></div>`).join('')}
+function renderPub(){
+  const s=S.settings;
+  if(done){const r=done,msg=encodeURIComponent(waMsg(r));return `<section class="wrap stack narrow">
+    <div class="panel"><span class="pill p-warn" style="align-self:flex-start">${r.id}</span><h2>${t('done')}</h2>
+    <p>${t('donet')}</p>
+    <dl class="ovz"><dt>${t('when')}</dt><dd>${fdate(r.start)}${r.end!==r.start?' – '+fdate(r.end):''}</dd><dt>${t('bikes')}</dt><dd>${r.fietsen}</dd><dt>${t('helmets')}</dt><dd>${r.helmen}</dd><dt>${t('total')}</dt><dd>${eur(price(r))}</dd></dl>
+    <div class="grid g2">${[['Lars',s.lars],['Karsten',s.karsten]].map(([n,nr])=>`<a class="wabtn" href="${waLink(nr)}?text=${msg}" target="_blank" rel="noopener">${WA_ICON} ${t('sendto')} ${n}</a>`).join('')}</div>
+    <p class="small muted">${t('pickupt',{o:s.ophalen,t:s.terug})}</p>
+    <button class="btn" data-act="again" style="align-self:flex-start">${t('again')}</button></div>
+  </section>`}
+  const f=form,n=f.start?nDays(f.start,f.end):0,tot=n*(f.fietsen*s.prijs+f.helmen*s.helmPrijs),fr=f.start?freeRange(f.start,f.end):{f:s.fietsen,h:s.helmen};
+  const steps=[t('s1'),t('s3'),t('s4')];
+  let body='';
+  if(step===1)body=`<p class="small muted">${t('q1t')}</p>
+    <div class="choices"><div class="choice"><div><b>E-bikes</b><span class="small muted">${eur(s.prijs)} ${t('per')}</span></div>${stepper('fietsen',f.fietsen,s.fietsen)}</div>
+    <div class="choice"><div><b>${tr('Helmen','Helmets','Helme')}</b><span class="small muted">${eur(s.helmPrijs)} ${t('per')} · max ${s.helmen}</span></div>${stepper('helmen',f.helmen,s.helmen)}</div></div>
+    ${monthCal()}`;
+  if(step===2)body=`<div class="grid">
+    <label>${t('name')}<input id="f-naam" autocomplete="name" value="${esc(f.naam)}"></label>
+    <label>${t('email')}<input id="f-email" type="email" autocomplete="email" value="${esc(f.email)}"></label>
+    <label>${t('phone')}<input id="f-tel" type="tel" autocomplete="tel" value="${esc(f.tel)}"></label>
+    <label>${t('room')}<input id="f-kamer" inputmode="numeric" value="${esc(f.kamer||'')}"></label>
+    <label>${t('note')}<input id="f-opm" value="${esc(f.opm)}"></label></div>
+    <p class="small muted">${tr('E-mail en telefoon wissen we 14 dagen na uw huurdag.','Email and phone are deleted 14 days after your rental day.','E-Mail und Telefon löschen wir 14 Tage nach Ihrem Miettag.')} <button type="button" class="linkbtn" data-act="priv">${tr('Privacyverklaring','Privacy statement','Datenschutz')}</button></p>`;
+  if(step===3)body=`<dl class="ovz">
+    <dt>${t('when')}</dt><dd>${rangeTxt()}</dd><dt>${t('bikes')}</dt><dd>${f.fietsen}</dd><dt>${t('helmets')}</dt><dd>${f.helmen}</dd>
+    <dt>${t('name')}</dt><dd>${esc(f.naam)}</dd><dt>${t('email')}</dt><dd>${esc(f.email)}</dd><dt>${t('phone')}</dt><dd>${esc(f.tel)}</dd>${f.kamer?`<dt>${tr('Kamer','Room','Zimmer')}</dt><dd>${esc(f.kamer)}</dd>`:''}</dl>
+    <label class="chk"><input type="checkbox" id="f-akkoord" ${f.akkoord?'checked':''}>${t('agree')}</label><button type="button" class="linkbtn" data-act="av">${tr('Lees de algemene voorwaarden','Read the terms and conditions','Bedingungen lesen')}</button>`;
+  const acc=(id,title,html)=>`<details class="acc" ${openAcc===id?'open':''} data-acc="${id}"><summary>${title}</summary><div class="accb">${html}</div></details>`;
+  const routesH=`<div class="routes">${ROUTES.map(r=>`<div class="route"><b>${esc(tr(...r.t))}</b><span class="small muted">${r.km} · ${tr(...r.tijd)} ${tr('fietsen','riding','Fahrzeit')}</span><p class="small">${esc(tr(...r.x))}</p>${r.kp?`<details class="kpd"><summary>${tr('Knooppunten','Junctions','Knotenpunkte')} (${r.kp.length})</summary><ol class="kpl">${r.kp.map(([k,l])=>`<li class="${l?'lab':''}"><span>${k}</span>${l?`<em>${esc(tr(...l))}</em>`:''}</li>`).join('')}</ol></details>`:''}<a class="small" href="${r.u}" target="_blank" rel="noopener">${esc(tr(...r.l))} ↗</a></div>`).join('')}</div>
+    <p class="small muted">${tr('Fietstijd zonder pauzes. Knooppunten veranderen soms: volg ter plekke de bordjes.','Riding time without breaks. Junctions sometimes change: follow the signs on site.','Fahrzeit ohne Pausen. Knotenpunkte ändern sich manchmal: folgen Sie vor Ort den Schildern.')}</p>`;
+  const manH=`<ol class="msteps">${STEPS[lang].map(([h,x],i)=>`<li><span class="mn">${i+1}</span><div><b>${esc(h)}</b><p class="small">${esc(fillS(x))}</p></div></li>`).join('')}</ol>`;
+  const termsH=`<ul class="terms">${tr(['Verhuur per hele dag, ophalen vanaf '+s.ophalen+' uur.','Gratis annuleren tot 24 uur voor de huurdag.','Geen borg.','Fietsen is voor eigen risico; u bent aansprakelijk voor schade en diefstal.'],['Rental per whole day, pick up from '+s.ophalen+'.','Free cancellation up to 24 hours before the rental day.','No deposit.','Cycling is at your own risk; you are liable for damage and theft.'],['Vermietung pro ganzen Tag, Abholung ab '+s.ophalen+' Uhr.','Kostenlose Stornierung bis 24 Stunden vorher.','Keine Kaution.','Radfahren auf eigenes Risiko; Sie haften für Schäden und Diebstahl.']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button type="button" class="linkbtn" data-act="av">${tr('Algemene voorwaarden','Terms and conditions','Allgemeine Bedingungen')}</button>`;
+  const contactH=`<div class="tiles c2">${[['Lars',s.lars],['Karsten',s.karsten]].map(([n,nr])=>`<a class="tile walink" href="${waLink(nr)}" target="_blank" rel="noopener"><span class="ic wa-ic">${WA_ICON}</span><div><b>${n}</b><p class="num">${esc(nr)}</p><span class="small">WhatsApp →</span></div></a>`).join('')}</div>`;
+  const pickH=`<p class="small">${t('pickupt',{o:s.ophalen,t:s.terug})}</p><p class="small">${tr('Betalen via overboeking na het reserveren, of bij het ophalen.','Pay by bank transfer after booking, or at pick-up.','Bezahlung per Überweisung nach der Buchung oder bei der Abholung.')}</p>`;
+  return `<section class="hero"><div class="wrap">
+    <h1 class="logo">KL Rentals</h1>
+    <p class="sub">${t('tag')} · <span class="price">€${s.prijs}</span> ${t('perday')}</p></div></section>
+  <section class="wrap stack narrow">
+    <form class="panel" id="bookf" novalidate>
+      <h2>${t('bookh')}</h2>
+      <ol class="steps">${steps.map((x,i)=>`<li class="${i+1===step?'cur':i+1<step?'dn':''}"><span>${i+1}</span>${x}</li>`).join('')}</ol>
+      ${body}
+      <p class="err" id="ferr" role="alert"></p>
+      <div class="bar"><div class="small"><b>${rangeTxt()}</b>${f.start?`<br><span class="muted">${f.fietsen} × e-bike${f.helmen?` + ${f.helmen} × ${tr('helm','helmet','Helm')}`:''}</span>`:''}</div>
+        <div class="tot num">${eur(tot)}</div></div>
+      <div class="row">${step>1?`<button type="button" class="btn" data-act="back">${t('back')}</button>`:''}<span class="spacer"></span>
+        ${step<3?`<button type="button" class="btn btn-p" data-act="next">${t('next')}</button>`:`<button type="submit" class="btn btn-p">${t('submit')}</button>`}</div>
+    </form>
+    <div class="panel accs">
+      ${acc('pick',tr('Ophalen en betalen','Pick-up and payment','Abholung und Bezahlung'),pickH)}
+      ${acc('routes',tr('Fietsroutes rond Ruinen','Cycling routes around Ruinen','Radrouten rund um Ruinen'),routesH)}
+      ${acc('man',t('manual'),manH)}
+      ${acc('terms',t('terms'),termsH)}
+      ${acc('contact',t('contact'),contactH)}
+    </div>
+    <p class="small muted foot">KL Rentals · KvK ${esc(s.kvk)} · <button type="button" class="linkbtn" data-act="priv">${tr('Privacy','Privacy','Datenschutz')}</button></p>
+  </section>`}
+
+function readForm(){const g=id=>document.getElementById(id);
+  if(g('f-naam')){form.naam=g('f-naam').value.trim();form.email=g('f-email').value.trim();form.tel=g('f-tel').value.trim();form.opm=g('f-opm').value.trim();form.kamer=g('f-kamer').value.trim()}
+  if(g('f-akkoord'))form.akkoord=g('f-akkoord').checked}
+function stepErr(m){render();document.getElementById('ferr').textContent=m;return false}
+function validStep(){const f=form;readForm();
+  if(step===1){if(!f.start)return stepErr(t('e_dates'));if(f.start<today)return stepErr(t('e_past'));if(nDays(f.start,f.end)>14)return stepErr(t('e_long'));
+    const fr=freeRange(f.start,f.end);if(fr.f<f.fietsen||fr.h<f.helmen)return stepErr(t('e_full',{d:rangeTxt(),f:fr.f,h:fr.h}))}
+  if(step===2){if(!f.naam||!f.email||!f.tel)return stepErr(t('e_fields'))}
+  return true}
+function pickDay(d){const f=form;
+  if(!f.start||!pickEnd||d<f.start){f.start=d;f.end=d;pickEnd=true}
+  else{for(let x=f.start;x<=d;x=addD(x,1)){if(S.settings.fietsen-usedOn(x).f<f.fietsen){f.start=d;f.end=d;pickEnd=true;return}}f.end=d;pickEnd=false}}
+function submitBooking(){readForm();const f=form;
+  if(!f.akkoord)return stepErr(t('e_agree'));
+  const y=pd(f.start).getFullYear(),rnd=Math.random().toString(36).slice(2,6).toUpperCase();
+  done={id:`KL-${y}-${rnd}`,naam:f.naam,email:f.email,tel:f.tel,opm:f.opm,kamer:f.kamer||'',start:f.start,end:f.end,fietsen:f.fietsen,helmen:f.helmen,lang};
+  form={start:'',end:'',fietsen:1,helmen:0,naam:'',email:'',tel:'',opm:'',akkoord:false};step=1;pickEnd=false;render();window.scrollTo(0,0)}
+
+function modal(html){document.getElementById('modal-root').innerHTML=`<div class="modal" data-close="1"><div class="box" role="dialog" aria-modal="true">${html}</div></div>`}
+function closeModal(){document.getElementById('modal-root').innerHTML=''}
+
+function render(){
+  document.getElementById('app').innerHTML=renderPub();
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+}
+const V=id=>document.getElementById(id)?.value;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-close]');if(!b)return;
+  if(b.dataset.close&&e.target===b)return closeModal();
+  const d=b.dataset;
+  if(d.lang){readForm();lang=d.lang;return render()}
+  if(d.day){pickDay(d.day);return render()}
+  if(d.mon){const[y,m]=calM.split('-').map(Number),x=new Date(y,m-1+(+d.mon),1);calM=ds(x).slice(0,7);return render()}
+  if(d.stp){const[k,dv]=d.stp.split('|');form[k]+=+dv;if(form.start){const fr=freeRange(form.start,form.end);if(fr.f<form.fietsen||fr.h<form.helmen){form.start='';form.end='';pickEnd=false}}return render()}
+  if(d.act==='next'){if(validStep()){step++;render()}return}
+  if(d.act==='back'){readForm();step--;return render()}
+  if(d.act==='av'){readForm();modal(avHTML());return}
+  if(d.act==='priv'){readForm();modal(privHTML());return}
+  if(d.act==='again'){done=null;return render()}
+});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.acc')){if(d.open){openAcc=d.dataset.acc;document.querySelectorAll('details.acc[open]').forEach(x=>{if(x!==d)x.open=false})}else if(openAcc===d.dataset.acc)openAcc=''}},true);
+document.addEventListener('submit',e=>{if(e.target.id==='bookf'){e.preventDefault();submitBooking()}});
+render();
+</script>
+</body></html>
