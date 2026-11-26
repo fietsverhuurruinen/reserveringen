@@ -12,9 +12,9 @@
   // Openbare instellingen. Geheime sleutels gaan via: Cloudflare → project → Settings → Variables and Secrets
   //   SUPABASE_SECRET_KEY, RESEND_API_KEY, CALLMEBOT_KEY_LARS, CALLMEBOT_KEY_KARSTEN
   "vars": {
-    "SUPABASE_URL": "https://VUL-IN.supabase.co",
-    "SUPABASE_PUBLISHABLE_KEY": "VUL-IN",
-    "ADMIN_EMAILS": "VUL-IN-lars@example.com,VUL-IN-karsten@example.com",
+    "SUPABASE_URL": "https://lhpygnzycgrptwctqqur.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_o71yED56NiXxzOtK6sSLmA_3iNoN5VK",
+    "ADMIN_EMAILS": "karstenkruithof@icloud.com",
     "TEL_LARS": "+31621373426",
     "TEL_KARSTEN": "+31645641823",
     "MAIL_FROM": "KL Rentals <reserveren@klrentals.nl>",
