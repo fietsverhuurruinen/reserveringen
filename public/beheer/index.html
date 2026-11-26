@@ -89,7 +89,8 @@ a{color:var(--accent)}
 <main id="app" class="wrap"><p class="stack muted">Laden…</p></main>
 <div id="modal-root"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<!-- @supabase/supabase-js 2.45.4 (UMD), lokaal meegeleverd zodat geen CDN of blocker in de weg zit -->
+<script src="/beheer/supabase.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -242,10 +243,14 @@ async function start(fromLogin){
     if(fromLogin&&$('l-err')){$('l-err').style.color='';$('l-err').textContent=msg.replace(/&[^;]+;/g,'')}else $('app').innerHTML='<p class="stack err">'+msg+'</p>'}
 }
 (async()=>{
-  try{const c=await (await fetch('/api/config')).json();
-    if(!c.supabaseUrl||!c.supabaseKey)throw new Error('config');
-    sb=supabase.createClient(c.supabaseUrl,c.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true}});
-  }catch(e){$('app').innerHTML='<p class="stack err">Supabase is nog niet gekoppeld (zie README).</p>';return}
+  const fail=m=>{$('app').innerHTML='<p class="stack err">'+m+'</p>'};
+  if(typeof supabase==='undefined')return fail('De inlogcode (supabase.js) kon niet geladen worden. Ververs de pagina met Cmd+Shift+R, of zet een contentblokker even uit.');
+  let c;
+  try{const r=await fetch('/api/config',{cache:'no-store'});c=await r.json();if(!r.ok)throw new Error('HTTP '+r.status)}
+  catch(e){return fail('De server gaf geen instellingen terug ('+esc(e.message)+'). Kijk in Cloudflare of de laatste deploy gelukt is.')}
+  if(!c.supabaseUrl||!c.supabaseKey)return fail('SUPABASE_URL of SUPABASE_PUBLISHABLE_KEY ontbreekt in wrangler.jsonc.');
+  try{sb=supabase.createClient(c.supabaseUrl,c.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true}})}
+  catch(e){return fail('Supabase kon niet starten: '+esc(e.message))}
   sb.auth.onAuthStateChange((ev,s)=>{session=s;if(ev==='PASSWORD_RECOVERY'){view='newpw';render()}});
   const {data}=await sb.auth.getSession();session=data.session;
   if(view==='newpw')return render();
