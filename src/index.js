@@ -113,11 +113,10 @@ function parseBooking(body, env, { admin = false } = {}) {
 /* ---------- meldingen ---------- */
 /* Bewust zonder naam, telefoon of e-mail: dit bericht loopt via CallMeBot (geen verwerkersovereenkomst).
    De klantgegevens staan in Beheer. */
-function waText(b, id, env) {
-  const site = (env.SITE_URL || '').replace(/\/$/, '');
+function waText(b, id, site) {
   return `🚲 Nieuwe reservering ${id}
 ${fdate(b.start)}${b.eind !== b.start ? ' t/m ' + fdate(b.eind) : ''} · ${b.fietsen} fiets${b.fietsen > 1 ? 'en' : ''} · ${b.helmen} helm${b.helmen === 1 ? '' : 'en'} · ${eur(b.prijs)}${b.kamer ? '\nHotelgast: kamer ' + b.kamer : ''}
-Details in Beheer${site ? ': ' + site + '/beheer/' : ''}`;
+Beheer: ${site}/beheer/`;
 }
 
 async function sendWhatsApp(env, text) {
@@ -131,8 +130,8 @@ async function sendWhatsApp(env, text) {
   }));
 }
 
-function mailText(b, id, env) {
-  const c = cfg(env), site = env.SITE_URL || '', iban = env.IBAN || '';
+function mailText(b, id, env, site) {
+  const c = cfg(env), iban = env.IBAN || '';
   const range = (sep, l) => fdate(b.start, l) + (b.eind !== b.start ? sep + fdate(b.eind, l) : '');
   const lars = env.TEL_LARS_DISPLAY || '06-21373426', karsten = env.TEL_KARSTEN_DISPLAY || '06-45641823';
   if (b.lang === 'de') return {
@@ -151,7 +150,7 @@ Abholung: Schlüssel an der Rezeption von Hotel Kuik (Ruinen), ab ${c.ophalen} U
 Bezahlung: ${iban ? `bitte ${eur(b.prijs)} an ${iban} (KL Rentals) überweisen, Verwendungszweck ${id}. Bezahlen bei der Abholung ist auch möglich.` : 'bei der Abholung oder per Zahlungslink.'}
 Kostenlose Stornierung bis 24 Stunden vor dem Miettag.
 
-Anleitung für das E-Bike, Radrouten und die Allgemeinen Bedingungen: ${site}
+Anleitung für das E-Bike, Radrouten und die Allgemeinen Bedingungen: ${site}/
 Fragen? Lars ${lars} · Karsten ${karsten} (auch WhatsApp)
 
 Viel Spaß beim Radfahren!
@@ -172,7 +171,7 @@ Pick-up: collect the keys at the Hotel Kuik reception (Ruinen) from ${c.ophalen}
 Payment: ${iban ? `transfer ${eur(b.prijs)} to ${iban} (KL Rentals), reference ${id}. You can also pay at pick-up.` : 'at pick-up or via a payment link.'}
 Free cancellation up to 24 hours before your rental day.
 
-E-bike manual, cycling routes and the terms and conditions: ${site}
+E-bike manual, cycling routes and the terms and conditions: ${site}/
 Questions? Lars ${lars} · Karsten ${karsten} (also WhatsApp)
 
 Enjoy your ride!
@@ -193,16 +192,16 @@ Ophalen: haal de sleutels op bij de receptie van Hotel Kuik (Ruinen), vanaf ${c.
 Betalen: ${iban ? `maak ${eur(b.prijs)} over naar ${iban} t.n.v. KL Rentals, onder vermelding van ${id}. Betalen bij het ophalen kan ook.` : 'bij het ophalen of via een betaalverzoek.'}
 Gratis annuleren tot 24 uur voor de huurdag.
 
-Handleiding van de e-bike, fietsroutes en de algemene voorwaarden: ${site}
+Handleiding van de e-bike, fietsroutes en de algemene voorwaarden: ${site}/
 Vragen? Lars ${lars} · Karsten ${karsten} (ook WhatsApp)
 
 Veel fietsplezier!
 KL Rentals` };
 }
 
-async function sendMail(env, b, id) {
+async function sendMail(env, b, id, site) {
   if (!env.RESEND_API_KEY || !b.email) return;
-  const m = mailText(b, id, env);
+  const m = mailText(b, id, env, site);
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -288,7 +287,7 @@ async function handleApi(req, env, ctx, url) {
     if (prob) return json({ error: 'e_full', ...prob }, 409);
     const id = await insertBooking(env, b);
     if (!id) return json({ error: 'e_full', ...(await capacityProblem(env, b) || {}) }, 409);
-    ctx.waitUntil(Promise.all([sendWhatsApp(env, waText(b, id, env)), sendMail(env, b, id)]));
+    ctx.waitUntil(Promise.all([sendWhatsApp(env, waText(b, id, url.origin)), sendMail(env, b, id, url.origin)]));
     return json({ id, start: b.start, end: b.eind, fietsen: b.fietsen, helmen: b.helmen, prijs: b.prijs });
   }
 
@@ -312,7 +311,7 @@ async function handleApi(req, env, ctx, url) {
       if (prob) return json({ error: 'e_full', ...prob }, 409);
       const id = await insertBooking(env, b);
       if (!id) return json({ error: 'e_full' }, 409);
-      if (body.melden) ctx.waitUntil(sendMail(env, b, id));
+      if (body.melden) ctx.waitUntil(sendMail(env, b, id, url.origin));
       return json({ id });
     }
     const m = path.match(/^\/api\/admin\/bookings\/(KL-\d{4}-\d{3,})\/(pay|unpay|cancel)$/);
