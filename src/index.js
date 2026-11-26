@@ -226,15 +226,16 @@ async function sendMail(env, b, id) {
 const ADMIN_NAMES = { lars: 'Lars', karsten: 'Karsten' };
 async function adminUser(req, env) {
   const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
-  if (!token) return null;
+  if (!token) return { error: 'Niet ingelogd.', reason: 'token' };
   const r = await fetch(`${env.SUPABASE_URL}/auth/v1/user`, {
     headers: { apikey: env.SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_SECRET_KEY, authorization: `Bearer ${token}` },
   });
-  if (!r.ok) return null;
+  if (!r.ok) return { error: 'Je sessie is verlopen of ongeldig. Log opnieuw in.', reason: 'token' };
   const user = await r.json();
   const email = String(user.email || '').toLowerCase();
   const allowed = String(env.ADMIN_EMAILS || '').toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
-  if (!email || !allowed.includes(email)) return null;
+  if (!email || !allowed.includes(email))
+    return { error: `Ingelogd als ${email || '?'}, maar dit adres staat niet in ADMIN_EMAILS.`, reason: 'not_admin' };
   const local = email.split('@')[0];
   return { email, who: Object.entries(ADMIN_NAMES).find(([k]) => local.includes(k))?.[1] || 'Lars' };
 }
@@ -297,7 +298,7 @@ async function handleApi(req, env, ctx, url) {
   /* ----- beheer ----- */
   if (path.startsWith('/api/admin/')) {
     const user = await adminUser(req, env);
-    if (!user) return json({ error: 'Niet ingelogd of geen beheerder' }, 401);
+    if (user.error) return json(user, 401);
     const who = user.who;
 
     if (path === '/api/admin/me' && method === 'GET') return json({ who, cfg: cfg(env), today: todayNL() });

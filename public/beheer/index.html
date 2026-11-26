@@ -111,7 +111,7 @@ const today=()=>me?.today||ds(new Date());
 async function api(path,opts={}){
   const r=await fetch('/api/admin/'+path,{...opts,headers:{'content-type':'application/json',authorization:'Bearer '+session.access_token,...(opts.headers||{})}});
   const j=await r.json().catch(()=>({}));
-  if(r.status===401){view='login';loginMsg=j.error||'Log opnieuw in.';render();throw new Error('401')}
+  if(r.status===401){view='login';loginMsg=j.error||'Log opnieuw in.';if(j.reason==='not_admin')await sb.auth.signOut();render();throw new Error('401')}
   if(!r.ok)throw Object.assign(new Error(j.error||'fout'),{data:j,status:r.status});
   return j}
 async function reload(){B=(await api('bookings')).bookings;render()}
@@ -184,10 +184,7 @@ document.addEventListener('click',async e=>{
   if(b.dataset.close&&e.target===b)return closeModal();
   const d=b.dataset;
   try{
-  if(d.act==='login'){const err=$('l-err');err.textContent='';b.disabled=true;
-    const {data,error}=await sb.auth.signInWithPassword({email:V('l-mail').trim(),password:V('l-pw')});b.disabled=false;
-    if(error){err.textContent='Inloggen mislukt: controleer e-mail en wachtwoord.';return}
-    session=data.session;return start()}
+  if(d.act==='login')return doLogin(b);
   if(d.act==='forgot'){const mail=V('l-mail').trim();if(!mail){$('l-err').textContent='Vul eerst je e-mailadres in.';return}
     await sb.auth.resetPasswordForEmail(mail,{redirectTo:location.origin+'/beheer/'});$('l-err').textContent='Als dit adres bekend is, is er een mail met een link verstuurd.';return}
   if(d.act==='setpw'){const pw=V('n-pw');if(!pw||pw.length<10){$('l-err').textContent='Minimaal 10 tekens.';return}
@@ -224,9 +221,25 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&view==='login'&&(e.target.id==='l-pw'||e.target.id==='l-mail'))document.querySelector('[data-act=login]').click()});
 
-async function start(){
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
+const AUTH_ERR={'Invalid login credentials':'Onjuist e-mailadres of wachtwoord.','Email not confirmed':'Dit account is nog niet bevestigd. Maak de gebruiker in Supabase opnieuw aan met "Auto Confirm User" aangevinkt.'};
+async function doLogin(b){
+  const err=$('l-err'),mail=(V('l-mail')||'').trim(),pw=V('l-pw')||'';
+  if(!mail||!pw){err.textContent='Vul je e-mailadres en wachtwoord in.';return}
+  b.disabled=true;err.style.color='var(--muted)';err.textContent='Bezig met inloggen…';
+  try{
+    const {data,error}=await withTimeout(sb.auth.signInWithPassword({email:mail,password:pw}),20000);
+    if(error){err.style.color='';err.textContent=AUTH_ERR[error.message]||('Inloggen mislukt: '+error.message);return}
+    session=data.session;err.textContent='Ingelogd, gegevens laden…';
+    await start(true);
+  }catch(e){err.style.color='';err.textContent=e.message==='timeout'?'Geen antwoord van Supabase. Staat er een adblocker of privacy-extensie aan? Probeer het eens zonder, of in een privévenster.':'Inloggen mislukt: '+e.message}
+  finally{const bb=document.querySelector('[data-act=login]');if(bb)bb.disabled=false}
+}
+async function start(fromLogin){
   try{me=await api('me');view='app';render();await reload()}
-  catch(err){if(err.message!=='401'){$('app').innerHTML='<p class="stack err">Kon de gegevens niet laden. Probeer het later opnieuw.</p>'}}
+  catch(err){if(err.message==='401')return;
+    const msg='Kon de gegevens niet laden ('+esc(err.message)+'). Probeer het later opnieuw.';
+    if(fromLogin&&$('l-err')){$('l-err').style.color='';$('l-err').textContent=msg.replace(/&[^;]+;/g,'')}else $('app').innerHTML='<p class="stack err">'+msg+'</p>'}
 }
 (async()=>{
   try{const c=await (await fetch('/api/config')).json();
