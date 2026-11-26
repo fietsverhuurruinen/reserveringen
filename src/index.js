@@ -2,7 +2,7 @@
    Database en login: Supabase. Deze Worker is de enige die met de geheime Supabase-sleutel praat.
    - GET  /api/config         publieke Supabase-gegevens voor de beheerpagina (login)
    - GET  /api/availability   beschikbaarheid per dag
-   - POST /api/bookings       nieuwe reservering van de website (+ WhatsApp + e-mail)
+   - POST /api/bookings       nieuwe reservering van de website (+ pushmelding via ntfy + e-mail aan klant)
    - /api/admin/*             beheer; vereist een Supabase-login met een e-mailadres uit ADMIN_EMAILS
    Alles wat geen /api is, komt uit public/ (statische bestanden).
    Dagelijkse cron: contactgegevens wissen 14 dagen na de huurdag (AVG). */
@@ -117,6 +117,22 @@ function waText(b, id, site) {
   return `🚲 Nieuwe reservering ${id}
 ${fdate(b.start)}${b.eind !== b.start ? ' t/m ' + fdate(b.eind) : ''} · ${b.fietsen} fiets${b.fietsen > 1 ? 'en' : ''} · ${b.helmen} helm${b.helmen === 1 ? '' : 'en'} · ${eur(b.prijs)}${b.kamer ? '\nHotelgast: kamer ' + b.kamer : ''}
 Beheer: ${site}/beheer/`;
+}
+
+/* Pushmelding via ntfy (gratis app). NTFY_TOPIC is een geheime kanaalnaam: wie hem kent, kan meelezen.
+   Daarom ook hier geen persoonsgegevens, alleen datum/aantallen en een link naar Beheer. */
+async function sendNtfy(env, b, id, site) {
+  if (!env.NTFY_TOPIC) return;
+  const server = (env.NTFY_SERVER || 'https://ntfy.sh').replace(/\/$/, '');
+  const body = `${fdate(b.start)}${b.eind !== b.start ? ' t/m ' + fdate(b.eind) : ''} · ${b.fietsen} fiets${b.fietsen > 1 ? 'en' : ''} · ${b.helmen} helm${b.helmen === 1 ? '' : 'en'} · ${eur(b.prijs)}${b.kamer ? '\nHotelgast: kamer ' + b.kamer : ''}\nTik om Beheer te openen.`;
+  try {
+    const r = await fetch(`${server}/${encodeURIComponent(env.NTFY_TOPIC)}`, {
+      method: 'POST',
+      headers: { Title: `Nieuwe reservering ${id}`, Click: `${site}/beheer/`, Tags: 'bike', Priority: 'high' },
+      body,
+    });
+    if (!r.ok) console.log('ntfy fout', r.status, (await r.text()).slice(0, 200));
+  } catch (e) { console.log('ntfy fout', e.message); }
 }
 
 async function sendWhatsApp(env, text) {
@@ -251,6 +267,7 @@ async function handleApi(req, env, ctx, url) {
       SUPABASE_PUBLISHABLE_KEY: !!env.SUPABASE_PUBLISHABLE_KEY,
       SUPABASE_SECRET_KEY: !!env.SUPABASE_SECRET_KEY,
       ADMIN_EMAILS: String(env.ADMIN_EMAILS || '').split(',').map(x => x.trim()).filter(Boolean).map(e => e.slice(0, 3) + '…@' + e.split('@')[1]),
+      NTFY_TOPIC: !!env.NTFY_TOPIC,
       CALLMEBOT_KEY_LARS: !!env.CALLMEBOT_KEY_LARS,
       CALLMEBOT_KEY_KARSTEN: !!env.CALLMEBOT_KEY_KARSTEN,
       RESEND_API_KEY: !!env.RESEND_API_KEY,
@@ -287,7 +304,7 @@ async function handleApi(req, env, ctx, url) {
     if (prob) return json({ error: 'e_full', ...prob }, 409);
     const id = await insertBooking(env, b);
     if (!id) return json({ error: 'e_full', ...(await capacityProblem(env, b) || {}) }, 409);
-    ctx.waitUntil(Promise.all([sendWhatsApp(env, waText(b, id, url.origin)), sendMail(env, b, id, url.origin)]));
+    ctx.waitUntil(Promise.all([sendNtfy(env, b, id, url.origin), sendWhatsApp(env, waText(b, id, url.origin)), sendMail(env, b, id, url.origin)]));
     return json({ id, start: b.start, end: b.eind, fietsen: b.fietsen, helmen: b.helmen, prijs: b.prijs });
   }
 

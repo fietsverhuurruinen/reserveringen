@@ -7,7 +7,7 @@ E-bike verhuur in Ruinen (sleutels bij Hotel Kuik).
 | **GitHub** | De code. Elke push naar `main` zet Cloudflare automatisch live. |
 | **Cloudflare Workers** | Host de site (`public/`) en de server (`src/index.js`). |
 | **Supabase** | Database met reserveringen + inloggen voor Beheer. |
-| **CallMeBot** | Automatisch WhatsApp-bericht naar Lars en Karsten bij elke boeking. |
+| **ntfy** | Gratis pushmelding op de telefoon van Lars en Karsten bij elke boeking (zonder klantgegevens). |
 | **Resend** | Bevestigingsmail naar de klant. |
 
 - Klantsite: `/` (NL/EN/DE). Kalender toont echte beschikbaarheid; dubbel boeken kan niet.
@@ -29,9 +29,12 @@ E-bike verhuur in Ruinen (sleutels bij Hotel Kuik).
 `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` en `ADMIN_EMAILS` (de e-mailadressen van Lars en Karsten,
 gescheiden door een komma; alleen die mogen in Beheer). Optioneel `IBAN`, dan komt dat in de bevestigingsmail.
 
-### 3. CallMeBot (WhatsApp naar jullie)
-Lars en Karsten doen elk de activatie op https://www.callmebot.com/blog/free-api-whatsapp-messages/
-(één appje naar de bot sturen). Je krijgt een *apikey* terug.
+### 3. ntfy (melding bij nieuwe boeking)
+1. Installeer de app **ntfy** (App Store / Google Play) op de telefoon van Lars en Karsten.
+2. Kies in de app **+** / *Subscribe to topic* en vul de geheime kanaalnaam in (dezelfde als `NTFY_TOPIC` hieronder).
+3. Zet die kanaalnaam in Cloudflare als secret `NTFY_TOPIC`.
+Wie de kanaalnaam kent kan meelezen; daarom staan er geen klantgegevens in de melding.
+(CallMeBot voor WhatsApp wordt ook nog ondersteund via `CALLMEBOT_KEY_LARS` / `CALLMEBOT_KEY_KARSTEN`, maar neemt nu geen nieuwe gebruikers aan.)
 
 ### 4. Resend (mail naar de klant)
 Account op https://resend.com → **Domains → Add domain** `klrentals.nl` → zet de getoonde DNS-records
@@ -44,8 +47,7 @@ Workers & Pages → `reserveringen` → **Settings → Variables and Secrets →
 |---|---|
 | `SUPABASE_SECRET_KEY` | Supabase secret key |
 | `RESEND_API_KEY` | Resend API key |
-| `CALLMEBOT_KEY_LARS` | apikey van Lars |
-| `CALLMEBOT_KEY_KARSTEN` | apikey van Karsten |
+| `NTFY_TOPIC` | geheime kanaalnaam voor de ntfy-app |
 
 Zet deze sleutels **nooit** in GitHub.
 
@@ -55,4 +57,4 @@ Build command leeg, Deploy command `npx wrangler deploy`. Eigen domein: Settings
 
 ## Aanpassen
 Prijzen, aantal fietsen/helmen en tijden: `vars` in `wrangler.jsonc` (de server rekent daarmee).
-Teksten van de site: `public/index.html`. Mailteksten en WhatsApp-bericht: `src/index.js`.
+Teksten van de site: `public/index.html`. Mailteksten en de pushmelding: `src/index.js`.
