@@ -12,20 +12,19 @@ krijgt daarna een knop om de aanvraag via **WhatsApp** naar Lars of Karsten te s
 Let op: er is nog geen database. De beschikbaarheidskalender weet dus niet welke
 fietsen al verhuurd zijn en toont altijd alle 6 als vrij. Controleer dat zelf voordat je bevestigt.
 
-## Live zetten op Cloudflare Pages
+## Live zetten op Cloudflare (Workers)
 
-1. Ga in Cloudflare naar **Workers & Pages → Create → Pages → Connect to Git**.
-2. Kies de repository `fietsverhuurruinen/reserveringen`, branch `main`.
-3. Build-instellingen:
-   - Framework preset: **None**
-   - Build command: *(leeg laten)*
-   - Build output directory: `/`
-4. **Save and Deploy**. De site komt op `https://<projectnaam>.pages.dev`.
-5. Eigen domein (bijv. `klrentals.nl`): in het Pages-project → **Custom domains → Set up a custom domain**.
+De site staat in de map `public/`; `wrangler.jsonc` vertelt Cloudflare dat.
+
+1. Cloudflare → **Workers & Pages → Create → Import a repository**.
+2. Kies `fietsverhuurruinen/reserveringen`.
+3. Project name: `reserveringen` · Build command: *(leeg)* · Deploy command: `npx wrangler deploy`.
+4. **Deploy**. De site komt op `https://reserveringen.<account>.workers.dev`.
+5. Eigen domein: in het project → **Settings → Domains & Routes → Add → Custom domain**.
 
 Iedere push naar `main` zet de site automatisch opnieuw live.
 
 ## Aanpassen
 
 Prijzen, openingstijden, aantal fietsen en telefoonnummers staan bovenin het script
-van `index.html`, in de functie `seed()` → `settings`.
+van `public/index.html`, in de functie `seed()` → `settings`.
