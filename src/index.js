@@ -254,7 +254,7 @@ async function handleApi(req, env, ctx, url) {
       SUPABASE_URL: !!env.SUPABASE_URL && !env.SUPABASE_URL.includes('VUL-IN'),
       SUPABASE_PUBLISHABLE_KEY: !!env.SUPABASE_PUBLISHABLE_KEY,
       SUPABASE_SECRET_KEY: !!env.SUPABASE_SECRET_KEY,
-      ADMIN_EMAILS: !!env.ADMIN_EMAILS,
+      ADMIN_EMAILS: String(env.ADMIN_EMAILS || '').split(',').map(x => x.trim()).filter(Boolean).map(e => e.slice(0, 3) + '…@' + e.split('@')[1]),
       CALLMEBOT_KEY_LARS: !!env.CALLMEBOT_KEY_LARS,
       CALLMEBOT_KEY_KARSTEN: !!env.CALLMEBOT_KEY_KARSTEN,
       RESEND_API_KEY: !!env.RESEND_API_KEY,
