@@ -111,16 +111,13 @@ function parseBooking(body, env, { admin = false } = {}) {
 }
 
 /* ---------- meldingen ---------- */
-function waText(b, id) {
-  return `🚲 Nieuwe reservering KL Rentals
-Nr: ${id}
-Naam: ${b.naam}
-Tel: ${b.tel || '-'}
-E-mail: ${b.email || '-'}${b.kamer ? '\nHotelgast: kamer ' + b.kamer : ''}
-Datum: ${fdate(b.start)}${b.eind !== b.start ? ' t/m ' + fdate(b.eind) : ''} (${nDays(b.start, b.eind)} dag)
-Fietsen: ${b.fietsen} · Helmen: ${b.helmen}
-Bedrag: ${eur(b.prijs)} · betaling open
-Taal klant: ${b.lang.toUpperCase()}${b.opm ? '\nOpmerking: ' + b.opm : ''}`;
+/* Bewust zonder naam, telefoon of e-mail: dit bericht loopt via CallMeBot (geen verwerkersovereenkomst).
+   De klantgegevens staan in Beheer. */
+function waText(b, id, env) {
+  const site = (env.SITE_URL || '').replace(/\/$/, '');
+  return `🚲 Nieuwe reservering ${id}
+${fdate(b.start)}${b.eind !== b.start ? ' t/m ' + fdate(b.eind) : ''} · ${b.fietsen} fiets${b.fietsen > 1 ? 'en' : ''} · ${b.helmen} helm${b.helmen === 1 ? '' : 'en'} · ${eur(b.prijs)}${b.kamer ? '\nHotelgast: kamer ' + b.kamer : ''}
+Details in Beheer${site ? ': ' + site + '/beheer/' : ''}`;
 }
 
 async function sendWhatsApp(env, text) {
@@ -291,7 +288,7 @@ async function handleApi(req, env, ctx, url) {
     if (prob) return json({ error: 'e_full', ...prob }, 409);
     const id = await insertBooking(env, b);
     if (!id) return json({ error: 'e_full', ...(await capacityProblem(env, b) || {}) }, 409);
-    ctx.waitUntil(Promise.all([sendWhatsApp(env, waText(b, id)), sendMail(env, b, id)]));
+    ctx.waitUntil(Promise.all([sendWhatsApp(env, waText(b, id, env)), sendMail(env, b, id)]));
     return json({ id, start: b.start, end: b.eind, fietsen: b.fietsen, helmen: b.helmen, prijs: b.prijs });
   }
 
