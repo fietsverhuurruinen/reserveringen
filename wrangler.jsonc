@@ -1,7 +1,30 @@
 {
   "name": "reserveringen",
+  "main": "src/index.js",
   "compatibility_date": "2026-11-01",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  // Elke nacht contactgegevens wissen van afgeronde reserveringen ouder dan 14 dagen (AVG)
+  "triggers": { "crons": ["17 3 * * *"] },
+  "observability": { "enabled": true },
+  // Openbare instellingen. Geheime sleutels gaan via: Cloudflare → project → Settings → Variables and Secrets
+  //   SUPABASE_SECRET_KEY, RESEND_API_KEY, CALLMEBOT_KEY_LARS, CALLMEBOT_KEY_KARSTEN
+  "vars": {
+    "SUPABASE_URL": "https://VUL-IN.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "VUL-IN",
+    "ADMIN_EMAILS": "VUL-IN-lars@example.com,VUL-IN-karsten@example.com",
+    "TEL_LARS": "+31621373426",
+    "TEL_KARSTEN": "+31645641823",
+    "MAIL_FROM": "KL Rentals <reserveren@klrentals.nl>",
+    "SITE_URL": "https://klrentals.nl",
+    "IBAN": "",
+    "PRIJS": "35",
+    "HELM_PRIJS": "5",
+    "FIETSEN": "6",
+    "HELMEN": "2",
+    "OPHALEN": "08:00",
+    "TERUG": "20:00"
   }
 }

@@ -244,14 +244,13 @@ button:disabled{opacity:.45;cursor:not-allowed}
 button.srow::after{content:"›";color:var(--muted);font-size:1.2rem;margin-left:6px}
 .srow b{text-align:right;margin-left:auto}
 .tabs button{flex:1 0 auto}
-.wabtn{display:flex;align-items:center;gap:10px;justify-content:center;background:#25D366;color:#06301A;font-weight:700;text-decoration:none;padding:12px 16px;border-radius:10px}
-.wabtn:hover{background:#1FBE5B}
 </style>
 </head><body>
 
 <header class="top"><div class="wrap">
   <div class="brand"><svg viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="14" r="5"/><circle cx="24" cy="14" r="5"/><path d="M6 14l6-9h8l4 9M12 5l3 9h-9M10 3h4"/></svg>KL Rentals</div>
   <div class="spacer"></div>
+  <a class="btn btn-s" href="/beheer/" style="text-decoration:none">Beheer</a>
   <div class="seg" id="langseg" role="group" aria-label="Taal">
     <button data-lang="nl" aria-pressed="true">NL</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="de" aria-pressed="false">DE</button>
   </div>
@@ -272,7 +271,6 @@ const EURO_ICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" str
 function seed(){return{
   settings:{naam:'KL Rentals',adres:'Esweg 6',plaats:'Ruinen',kvk:'42069631',iban:'',email:'info@klrentals.nl',
     prijs:35,helmPrijs:5,fietsen:6,helmen:2,ophalen:'08:00',terug:'20:00',lars:'06-21373426',karsten:'06-45641823'},
-  res:[]
 }}
 const S=seed();
 let mode='pub', lang='nl', form={start:'',end:'',fietsen:1,helmen:0,naam:'',email:'',tel:'',opm:'',akkoord:false}, done=null;
@@ -287,8 +285,12 @@ const nDays=(a,b)=>Math.round((pd(b)-pd(a))/864e5)+1;
 const LOC={nl:'nl-NL',en:'en-GB',de:'de-DE'};
 const fdate=(s,l)=>pd(s).toLocaleDateString(LOC[l||lang],{weekday:'short',day:'numeric',month:'short'});
 const flong=s=>pd(s).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
-const active=()=>S.res.filter(r=>r.status==='bevestigd');
-function usedOn(d,ignore){let f=0,h=0;active().forEach(r=>{if(r.id!==ignore&&r.start<=d&&d<=r.end){f+=+r.fietsen;h+=+r.helmen}});return{f,h}}
+/* Beschikbaarheid komt van de server (/api/availability) */
+let AVAIL={},availState='loading',busy=false;
+function usedOn(d){return AVAIL[d]||{f:0,h:0}}
+async function loadAvail(){try{const r=await fetch('/api/availability',{cache:'no-store'});if(!r.ok)throw new Error(r.status);const j=await r.json();
+  AVAIL=j.days||{};Object.assign(S.settings,{prijs:j.cfg.prijs,helmPrijs:j.cfg.helmPrijs,fietsen:j.cfg.fietsen,helmen:j.cfg.helmen,ophalen:j.cfg.ophalen,terug:j.cfg.terug});availState='ok'}
+  catch(e){availState='error'}if(!done)render()}
 const stdPrice=r=>nDays(r.start,r.end)*(r.fietsen*S.settings.prijs+r.helmen*S.settings.helmPrijs);
 const price=r=>(r.prijs!=null&&r.prijs!=='')?+r.prijs:stdPrice(r);
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
@@ -297,15 +299,15 @@ function toast(m){const t=document.createElement('div');t.className='toast';t.te
 const T={
 nl:{tag:'Elektrische fietsen in Ruinen',intro:'Huur een Shimano Steps e-bike en ontdek Drenthe. Sleutels haalt u op bij de receptie van Hotel Kuik, de fietsen staan klaar in de fietsenstalling.',perday:'per dag per fiets',
 f1:'Online reserveren',f1t:'Kies uw dag(en) en het aantal fietsen.',f2:'Sleutels bij de receptie',f2t:'Bij de receptie van Hotel Kuik, Ruinen. De fietsen staan klaar in de stalling.',f3:'Ophalen en terugbrengen',f3t:'Ophalen vanaf {o} uur, terugbrengen vóór {t} uur.',f4:'Geen borg',f4t:'Gratis annuleren tot 24 uur vooraf. Helm: {h} per dag.',
-avail:'Beschikbaarheid',availt:'Vrije fietsen per dag. Tik op een dag om die als startdatum te kiezen.',free:'vrij',full:'vol',book:'Reserveren',from:'Van',to:'Tot en met',bikes:'Aantal fietsen',helmets:'Helmen',helmNote:'{n} beschikbaar',name:'Naam',email:'E-mail',phone:'Telefoon (mobiel)',note:'Opmerking (optioneel)',agree:'Ik ga akkoord met de algemene voorwaarden van KL Rentals, waaronder: gebruik is voor eigen risico, ik ben aansprakelijk voor schade en diefstal, en gratis annuleren kan tot 24 uur voor de huurdag.',days:'dag(en)',total:'Totaal',submit:'Verder naar WhatsApp',
+avail:'Beschikbaarheid',availt:'Vrije fietsen per dag. Tik op een dag om die als startdatum te kiezen.',free:'vrij',full:'vol',book:'Reserveren',from:'Van',to:'Tot en met',bikes:'Aantal fietsen',helmets:'Helmen',helmNote:'{n} beschikbaar',name:'Naam',email:'E-mail',phone:'Telefoon (mobiel)',note:'Opmerking (optioneel)',agree:'Ik ga akkoord met de algemene voorwaarden van KL Rentals, waaronder: gebruik is voor eigen risico, ik ben aansprakelijk voor schade en diefstal, en gratis annuleren kan tot 24 uur voor de huurdag.',days:'dag(en)',total:'Totaal',submit:'Reservering bevestigen',
 e_dates:'Kies een geldige begin- en einddatum.',e_past:'De startdatum ligt in het verleden.',e_long:'Reserveer maximaal 14 dagen achter elkaar.',e_full:'Op {d} zijn er nog {f} fiets(en) en {h} helm(en) vrij.',e_fields:'Vul naam, e-mail en telefoon in.',e_agree:'Ga akkoord met de voorwaarden.',
-manual:'Handleiding e-bike',terms:'Voorwaarden',contact:'Vragen? Stuur ons een WhatsApp',done:'Nog één stap: verstuur uw aanvraag',donet:'Stuur uw reservering met één tik via WhatsApp naar Lars of Karsten. Het bericht staat al klaar. U krijgt zo snel mogelijk een bevestiging terug.',sendto:'Stuur naar',ref:'Reserveringsnummer',again:'Nog een reservering maken',
+manual:'Handleiding e-bike',terms:'Voorwaarden',contact:'Vragen? Stuur ons een WhatsApp',done:'Uw reservering is bevestigd',donet:'U ontvangt ook een bevestiging per e-mail. Tot ziens in Ruinen!',payt2:'Betalen kan bij het ophalen of via een betaalverzoek.',sending:'Bezig…',loading:'Beschikbaarheid laden…',e_avail:'De beschikbaarheid kon niet worden geladen. Probeer het later opnieuw of stuur ons een WhatsApp.',e_taken:'Net iemand anders voor: op deze dag(en) zijn niet genoeg fietsen meer vrij. Kies een andere dag.',e_server:'Er ging iets mis bij het opslaan. Probeer het opnieuw of stuur ons een WhatsApp.',ref:'Reserveringsnummer',again:'Nog een reservering maken',
 pay:'Betalen',payt:'Maak {b} over naar {iban} t.n.v. KL Rentals, met omschrijving {id}. Lukt dat niet? Dan kunt u ook betalen bij het ophalen.'},
 en:{tag:'Electric bikes in Ruinen',intro:'Rent a Shimano Steps e-bike and explore Drenthe. Pick up the keys at the Hotel Kuik reception; the bikes are waiting in the bike shed.',perday:'per day per bike',
 f1:'Book online',f1t:'Choose your day(s) and number of bikes.',f2:'Keys at reception',f2t:'At the Hotel Kuik reception in Ruinen. The bikes are ready in the bike shed.',f3:'Pick-up and return',f3t:'Pick up from {o}, return before {t}.',f4:'No deposit',f4t:'Free cancellation up to 24 hours ahead. Helmet: {h} per day.',
-avail:'Availability',availt:'Free bikes per day. Tap a day to make it your start date.',free:'free',full:'full',book:'Book',from:'From',to:'Until (incl.)',bikes:'Number of bikes',helmets:'Helmets',helmNote:'{n} available',name:'Name',email:'Email',phone:'Phone (mobile)',note:'Note (optional)',agree:'I accept the KL Rentals terms and conditions, including: use is at my own risk, I am liable for damage and theft, and free cancellation is possible up to 24 hours before the rental day.',days:'day(s)',total:'Total',submit:'Continue to WhatsApp',
+avail:'Availability',availt:'Free bikes per day. Tap a day to make it your start date.',free:'free',full:'full',book:'Book',from:'From',to:'Until (incl.)',bikes:'Number of bikes',helmets:'Helmets',helmNote:'{n} available',name:'Name',email:'Email',phone:'Phone (mobile)',note:'Note (optional)',agree:'I accept the KL Rentals terms and conditions, including: use is at my own risk, I am liable for damage and theft, and free cancellation is possible up to 24 hours before the rental day.',days:'day(s)',total:'Total',submit:'Confirm booking',
 e_dates:'Choose a valid start and end date.',e_past:'The start date is in the past.',e_long:'Book at most 14 days in a row.',e_full:'On {d} only {f} bike(s) and {h} helmet(s) are free.',e_fields:'Fill in name, email and phone.',e_agree:'Please accept the terms.',
-manual:'E-bike manual',terms:'Terms',contact:'Questions? Send us a WhatsApp',done:'One more step: send your request',donet:'Send your booking to Lars or Karsten via WhatsApp with one tap. The message is ready. You will get a confirmation back as soon as possible.',sendto:'Send to',ref:'Booking number',again:'Make another booking',
+manual:'E-bike manual',terms:'Terms',contact:'Questions? Send us a WhatsApp',done:'Your booking is confirmed',donet:'You will also receive a confirmation by email. See you in Ruinen!',payt2:'You can pay at pick-up or via a payment link.',sending:'Sending…',loading:'Loading availability…',e_avail:'Availability could not be loaded. Please try again later or send us a WhatsApp.',e_taken:'Someone was just ahead of you: not enough bikes are free on these day(s) any more. Please choose another day.',e_server:'Something went wrong while saving. Please try again or send us a WhatsApp.',ref:'Booking number',again:'Make another booking',
 pay:'Payment',payt:'Transfer {b} to {iban} (KL Rentals), reference {id}. Not possible? You can also pay at pick-up.'}};
 const t=(k,v={})=>T[lang][k].replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
 
@@ -326,89 +328,17 @@ en:[['Where are the bikes?',['Collect the keys at the Hotel Kuik reception.','Th
 ['Questions or a breakdown?',['Lars: {l}','Karsten: {k}']]]};
 function manualHTML(l){const s=S.settings;return MANUAL[l].map(([h,items])=>`<details><summary>${esc(h)}</summary><ul>${items.map(i=>`<li>${esc(i.replace('{t}',s.terug).replace('{l}',s.lars).replace('{k}',s.karsten))}</li>`).join('')}</ul></details>`).join('')}
 
-/* ---------- messages ---------- */
-function waMsg(r){return `🚲 Reserveringsaanvraag KL Rentals
-Nr: ${r.id}
-Naam: ${r.naam}
-Tel: ${r.tel}
-E-mail: ${r.email}${r.kamer?'\nHotelgast: kamer '+r.kamer:''}
-Datum: ${fdate(r.start,'nl')}${r.end!==r.start?' t/m '+fdate(r.end,'nl'):''} (${nDays(r.start,r.end)} dag)
-Fietsen: ${r.fietsen} · Helmen: ${r.helmen}
-Bedrag: ${eur(price(r))}
-Taal: ${r.lang.toUpperCase()}${r.opm?'\nOpmerking: '+r.opm:''}`}
-function mailMsg(r){const s=S.settings,iban=s.iban||'[IBAN volgt]';
-if(r.lang==='de')return `Betreff: Buchung bestätigt ${r.id} – KL Rentals
-
-Guten Tag ${r.naam},
-
-vielen Dank für Ihre Buchung!
-
-Datum: ${fdate(r.start,'de')}${r.end!==r.start?' – '+fdate(r.end,'de'):''}
-Räder: ${r.fietsen} · Helme: ${r.helmen}
-Gesamt: ${eur(price(r))}
-
-Abholung: Schlüssel an der Rezeption von Hotel Kuik, ab ${s.ophalen} Uhr. Die Räder stehen im Fahrradschuppen von Hotel Kuik bereit.
-
-Bezahlung: bitte ${eur(price(r))} an ${iban} (KL Rentals) überweisen, Verwendungszweck ${r.id}. Bezahlen bei der Abholung ist auch möglich.
-Kostenlose Stornierung bis 24 Stunden vor dem Miettag.
-
-Die Anleitung für das E-Bike und die Allgemeinen Bedingungen finden Sie im Anhang.
-Fragen? Lars ${s.lars} · Karsten ${s.karsten} (auch WhatsApp)
-
-Viel Spaß beim Radfahren!
-KL Rentals`;
-if(r.lang==='en')return `Subject: Booking confirmed ${r.id} – KL Rentals
-
-Dear ${r.naam},
-
-Thank you for your booking!
-
-Date: ${fdate(r.start,'en')}${r.end!==r.start?' – '+fdate(r.end,'en'):''}
-Bikes: ${r.fietsen} · Helmets: ${r.helmen}
-Total: ${eur(price(r))}
-
-Pick-up: collect the keys at the Hotel Kuik reception from ${s.ophalen}. The bikes are ready in the Hotel Kuik bike shed.
-
-Payment: transfer ${eur(price(r))} to ${iban} (KL Rentals), reference ${r.id}. You can also pay at pick-up.
-Free cancellation up to 24 hours before your rental day.
-
-The e-bike manual and the terms and conditions are attached.
-Questions? Lars ${s.lars} · Karsten ${s.karsten} (also WhatsApp)
-
-Enjoy your ride!
-KL Rentals`;
-return `Onderwerp: Reservering bevestigd ${r.id} – KL Rentals
-
-Beste ${r.naam},
-
-Bedankt voor uw reservering!
-
-Datum: ${fdate(r.start,'nl')}${r.end!==r.start?' t/m '+fdate(r.end,'nl'):''}
-Fietsen: ${r.fietsen} · Helmen: ${r.helmen}
-Totaal: ${eur(price(r))}
-
-Ophalen: haal de sleutels op bij de receptie van Hotel Kuik, vanaf ${s.ophalen} uur. De fietsen staan klaar in de fietsenstalling van Hotel Kuik.
-
-Betalen: maak ${eur(price(r))} over naar ${iban} t.n.v. KL Rentals, onder vermelding van ${r.id}. Betalen bij het ophalen kan ook.
-Gratis annuleren tot 24 uur voor de huurdag.
-
-De handleiding van de e-bike en de algemene voorwaarden zitten als bijlage bij deze mail.
-Vragen? Lars ${s.lars} · Karsten ${s.karsten} (ook WhatsApp)
-
-Veel fietsplezier!
-KL Rentals`}
-
 /* ---------- public ---------- */
-Object.assign(T.nl,{s1:'Fietsen en datum',s2:'Fietsen',s3:'Gegevens',s4:'Controleren',q1:'Hoeveel fietsen en wanneer?',q1t:'Kies het aantal fietsen en tik op een dag. Meerdere dagen? Tik ook op de laatste dag.',q2:'Hoeveel fietsen en helmen?',q3:'Uw gegevens',q4:'Klopt alles?',next:'Volgende',back:'Terug',chosen:'Gekozen',none:'Nog geen datum gekozen',maxb:'Nog {n} fiets(en) vrij op deze dag(en)',maxh:'Nog {n} helm(en) vrij',per:'per dag',info:'Goed om te weten',pickup:'Ophalen en terugbrengen',pickupt:'Haal de sleutels op bij de receptie van Hotel Kuik (Ruinen), vanaf {o} uur. De fietsen staan klaar in de fietsenstalling van het hotel.',when:'Wanneer',lfree:'vrij',lfew:'bijna vol',lfull:'vol',lno:'vol',cta:'Reserveer hier direct online',bookh:'Reserveer hier uw e-bike',bookt:'Kies uw dag en fietsen; uw aanvraag gaat via WhatsApp naar ons en u krijgt snel een bevestiging.',room:'Kamernummer (alleen als u in Hotel Kuik verblijft)'});
-Object.assign(T.en,{s1:'Bikes and date',s2:'Bikes',s3:'Details',s4:'Check',q1:'How many bikes, and when?',q1t:'Choose the number of bikes and tap a day. Several days? Also tap the last day.',q2:'How many bikes and helmets?',q3:'Your details',q4:'Is everything correct?',next:'Next',back:'Back',chosen:'Selected',none:'No date selected yet',maxb:'{n} bike(s) free on these day(s)',maxh:'{n} helmet(s) free',per:'per day',info:'Good to know',pickup:'Pick-up and return',pickupt:'Collect the keys at the Hotel Kuik reception (Ruinen) from {o}. The bikes are ready in the hotel bike shed.',when:'When',lfree:'free',lfew:'almost full',lfull:'full',lno:'full',cta:'Book online right here',bookh:'Book your e-bike here',bookt:'Choose your day and bikes; your request reaches us via WhatsApp and you get a quick confirmation.',room:'Room number (only if you stay at Hotel Kuik)'});
+Object.assign(T.nl,{s1:'Fietsen en datum',s2:'Fietsen',s3:'Gegevens',s4:'Controleren',q1:'Hoeveel fietsen en wanneer?',q1t:'Kies het aantal fietsen en tik op een dag. Meerdere dagen? Tik ook op de laatste dag.',q2:'Hoeveel fietsen en helmen?',q3:'Uw gegevens',q4:'Klopt alles?',next:'Volgende',back:'Terug',chosen:'Gekozen',none:'Nog geen datum gekozen',maxb:'Nog {n} fiets(en) vrij op deze dag(en)',maxh:'Nog {n} helm(en) vrij',per:'per dag',info:'Goed om te weten',pickup:'Ophalen en terugbrengen',pickupt:'Haal de sleutels op bij de receptie van Hotel Kuik (Ruinen), vanaf {o} uur. De fietsen staan klaar in de fietsenstalling van het hotel.',when:'Wanneer',lfree:'vrij',lfew:'bijna vol',lfull:'vol',lno:'vol',cta:'Reserveer hier direct online',bookh:'Reserveer hier uw e-bike',bookt:'U reserveert direct op deze pagina. Binnen 1 minuut geregeld, u krijgt meteen een bevestiging per e-mail.',room:'Kamernummer (alleen als u in Hotel Kuik verblijft)'});
+Object.assign(T.en,{s1:'Bikes and date',s2:'Bikes',s3:'Details',s4:'Check',q1:'How many bikes, and when?',q1t:'Choose the number of bikes and tap a day. Several days? Also tap the last day.',q2:'How many bikes and helmets?',q3:'Your details',q4:'Is everything correct?',next:'Next',back:'Back',chosen:'Selected',none:'No date selected yet',maxb:'{n} bike(s) free on these day(s)',maxh:'{n} helmet(s) free',per:'per day',info:'Good to know',pickup:'Pick-up and return',pickupt:'Collect the keys at the Hotel Kuik reception (Ruinen) from {o}. The bikes are ready in the hotel bike shed.',when:'When',lfree:'free',lfew:'almost full',lfull:'full',lno:'full',cta:'Book online right here',bookh:'Book your e-bike here',bookt:'You book directly on this page. Done in a minute, with an instant confirmation by email.',room:'Room number (only if you stay at Hotel Kuik)'});
 T.de={tag:'Elektrofahrräder in Ruinen',perday:'pro Tag pro Rad',name:'Name',email:'E-Mail',phone:'Telefon (Handy)',note:'Bemerkung (optional)',bikes:'Anzahl Räder',helmets:'Helme',
-agree:'Ich akzeptiere die Allgemeinen Bedingungen von KL Rentals, u. a.: Nutzung auf eigenes Risiko, ich hafte für Schäden und Diebstahl, kostenlose Stornierung bis 24 Stunden vor dem Miettag.',days:'Tag(e)',total:'Gesamt',submit:'Weiter zu WhatsApp',
+agree:'Ich akzeptiere die Allgemeinen Bedingungen von KL Rentals, u. a.: Nutzung auf eigenes Risiko, ich hafte für Schäden und Diebstahl, kostenlose Stornierung bis 24 Stunden vor dem Miettag.',days:'Tag(e)',total:'Gesamt',submit:'Buchung bestätigen',
 e_dates:'Bitte ein gültiges Datum wählen.',e_past:'Das Startdatum liegt in der Vergangenheit.',e_long:'Höchstens 14 Tage am Stück buchen.',e_full:'Am {d} sind nur noch {f} Rad/Räder und {h} Helm(e) frei.',e_fields:'Bitte Name, E-Mail und Telefon ausfüllen.',e_agree:'Bitte die Bedingungen akzeptieren.',
-manual:'Anleitung E-Bike',terms:'Bedingungen',contact:'Fragen? Schreiben Sie uns per WhatsApp',done:'Noch ein Schritt: Anfrage senden',donet:'Senden Sie Ihre Buchung mit einem Tipp per WhatsApp an Lars oder Karsten. Die Nachricht ist schon fertig. Sie bekommen so schnell wie möglich eine Bestätigung.',sendto:'Senden an',again:'Noch eine Buchung',
+manual:'Anleitung E-Bike',terms:'Bedingungen',contact:'Fragen? Schreiben Sie uns per WhatsApp',done:'Ihre Buchung ist bestätigt',donet:'Sie bekommen auch eine Bestätigung per E-Mail. Bis bald in Ruinen!',payt2:'Bezahlen können Sie bei der Abholung oder per Zahlungslink.',sending:'Wird gesendet…',loading:'Verfügbarkeit wird geladen…',e_avail:'Die Verfügbarkeit konnte nicht geladen werden. Bitte später erneut versuchen oder per WhatsApp schreiben.',e_taken:'Jemand war gerade schneller: an diesen Tagen sind nicht mehr genug Räder frei. Bitte einen anderen Tag wählen.',e_server:'Beim Speichern ist etwas schiefgegangen. Bitte erneut versuchen oder per WhatsApp schreiben.',ref:'Buchungsnummer',when:'Wann',again:'Noch eine Buchung',
 payt:'Bitte überweisen Sie {b} an {iban} (KL Rentals), Verwendungszweck {id}. Geht das nicht? Dann können Sie auch bei der Abholung bezahlen.',
 s1:'Räder und Datum',s3:'Ihre Daten',s4:'Prüfen',q1:'Wie viele Räder und wann?',q1t:'Wählen Sie die Anzahl Räder und tippen Sie auf einen Tag. Mehrere Tage? Tippen Sie auch auf den letzten Tag.',q3:'Ihre Daten',q4:'Stimmt alles?',next:'Weiter',back:'Zurück',none:'Noch kein Datum gewählt',per:'pro Tag',info:'Gut zu wissen',
 pickupt:'Holen Sie die Schlüssel an der Rezeption von Hotel Kuik (Ruinen) ab, ab {o} Uhr. Die Räder stehen im Fahrradschuppen des Hotels bereit.',
-when:'Wann',lfree:'frei',lfew:'fast voll',lfull:'voll',cta:'Hier direkt online buchen',bookh:'Buchen Sie hier Ihr E-Bike',bookt:'Wählen Sie Tag und Räder; Ihre Anfrage geht per WhatsApp an uns und Sie bekommen schnell eine Bestätigung.',room:'Zimmernummer (nur wenn Sie im Hotel Kuik wohnen)'};
+when:'Wann',lfree:'frei',lfew:'fast voll',lfull:'voll',cta:'Hier direkt online buchen',bookh:'Buchen Sie hier Ihr E-Bike',bookt:'Sie buchen direkt auf dieser Seite. In einer Minute erledigt, mit sofortiger Bestätigung per E-Mail.',room:'Zimmernummer (nur wenn Sie im Hotel Kuik wohnen)'};
 let step=1, calM=today.slice(0,7), pickEnd=false, openAcc='';
 const L=()=>LOC[lang];
 const tr=(nl,en,de)=>lang==='de'?de:lang==='en'?en:nl;
@@ -449,7 +379,7 @@ const waLink=nr=>{let d=String(nr).replace(/\D/g,'');if(d.startsWith('00'))d=d.s
 const AV=[
 ['Artikel 1 – Partijen',['Verhuurder: KL Rentals, een vennootschap onder firma van Lars en Karsten, KvK {kvk}.','Huurder: de persoon die een reservering maakt, en iedereen die met de gehuurde fiets(en) rijdt. De huurder die reserveert is ook verantwoordelijk voor de andere gebruikers in zijn of haar groep.']],
 ['Artikel 2 – Toepasselijkheid',['Deze voorwaarden gelden voor iedere reservering en huur bij KL Rentals.','Met het maken van een reservering gaat de huurder akkoord met deze voorwaarden.']],
-['Artikel 3 – Reservering en betaling',['Een reservering is definitief zodra de huurder de bevestiging van KL Rentals ontvangt, per WhatsApp of e-mail.','De huurprijs staat in de bevestiging. Betaling gebeurt vooraf via overboeking of Tikkie, of uiterlijk bij het ophalen.','Er wordt geen borg gevraagd.']],
+['Artikel 3 – Reservering en betaling',['Een reservering is definitief zodra de huurder de bevestiging per e-mail ontvangt.','De huurprijs staat in de bevestiging. Betaling gebeurt vooraf via overboeking of Tikkie, of uiterlijk bij het ophalen.','Er wordt geen borg gevraagd.']],
 ['Artikel 4 – Annuleren',['Annuleren is kosteloos tot 24 uur voor het begin van de huurdag.','Bij annuleren binnen 24 uur, of als de huurder niet komt, is de volledige huurprijs verschuldigd.','Later ophalen of eerder terugbrengen geeft geen recht op (gedeeltelijke) terugbetaling.','KL Rentals mag een reservering annuleren bij overmacht, zoals een defecte fiets of extreem weer. De huurder krijgt dan het betaalde bedrag volledig terug; verdere vergoeding is uitgesloten.']],
 ['Artikel 5 – Ophalen en terugbrengen',['De sleutels worden opgehaald bij de receptie van Hotel Kuik vanaf {o} uur. De fietsen staan in de fietsenstalling van Hotel Kuik.','De fiets moet vóór {t} uur op de laatste huurdag terug zijn in de stalling, op slot, met de sleutels ingeleverd bij de receptie.','Bij te laat terugbrengen wordt per begonnen dag de dagprijs per fiets in rekening gebracht.']],
 ['Artikel 6 – Controle bij ophalen',['De huurder controleert de fiets voor vertrek op zichtbare schade en gebreken en meldt die direct via WhatsApp aan KL Rentals, liefst met een foto.','Zonder melding voor vertrek geldt dat de huurder de fiets in goede staat heeft ontvangen.']],
@@ -465,9 +395,9 @@ const PRIV=[
 ['Wie zijn wij','KL Rentals (vof van Lars en Karsten, KvK {kvk}) verhuurt e-bikes vanuit Hotel Kuik in Ruinen. Wij zijn verantwoordelijk voor uw gegevens.'],
 ['Welke gegevens','Bij een reservering vragen we uw naam, e-mailadres, mobiele nummer, de huurdata en het aantal fietsen en helmen. Als u in Hotel Kuik verblijft ook uw kamernummer, en eventueel een opmerking. Meer niet.'],
 ['Waarvoor','Om uw reservering uit te voeren: u een bevestiging sturen, de sleutels klaar laten leggen, contact opnemen bij vragen of pech, en de betaling en administratie te regelen.'],
-['Met wie delen we het','Alleen uw naam en de huurdatum geven we door aan de receptie van Hotel Kuik, zodat zij u de sleutels kunnen geven. Uw aanvraag gaat via WhatsApp rechtstreeks naar Lars of Karsten; de website zelf slaat geen gegevens op. We verkopen of delen uw gegevens nooit voor reclame.'],
+['Met wie delen we het','Alleen uw naam en de huurdatum geven we door aan de receptie van Hotel Kuik, zodat zij u de sleutels kunnen geven. De website draait bij Cloudflare, de reserveringen staan in een database bij Supabase en bevestigingsmails gaan via Resend. Met deze leveranciers hebben we een verwerkersovereenkomst. Lars en Karsten krijgen bij een nieuwe reservering een WhatsApp-melding. We verkopen of delen uw gegevens nooit voor reclame.'],
 ['Hoe lang','Uw e-mailadres, telefoonnummer en opmerking wissen we automatisch 14 dagen na uw (eerste) huurdag. Uw naam, de huurdata en het bedrag bewaren we 7 jaar, omdat de Belastingdienst dat verplicht voor de administratie.'],
-['Beveiliging','Alleen Lars en Karsten kunnen de reserveringen inzien.'],
+['Beveiliging','Alleen Lars en Karsten kunnen de reserveringen inzien, met een beveiligde login.'],
 ['Uw rechten','U mag altijd vragen welke gegevens we van u hebben, en vragen om ze aan te passen of te wissen (voor zover we ze niet wettelijk moeten bewaren). Stuur daarvoor een WhatsApp of e-mail. Heeft u een klacht, dan kunt u ook terecht bij de Autoriteit Persoonsgegevens.']];
 function privHTML(){const s=S.settings;return `<h2>Privacyverklaring KL Rentals</h2>${lang!=='nl'?`<p class="small"><b>${tr('','This privacy statement is only available in Dutch.','Diese Datenschutzerklärung gibt es nur auf Niederländisch.')}</b></p>`:''}
   <div class="av">${PRIV.map(([h,x])=>`<h3>${esc(h)}</h3><p class="small">${esc(x.replace('{kvk}',s.kvk))}</p>`).join('')}</div>
@@ -482,12 +412,12 @@ function infoTiles(){const s=S.settings;
   .map(([ic,h,x])=>`<div class="tile"><span class="ic">${ic}</span><div><b>${h}</b><p class="small">${x}</p></div></div>`).join('')}
 function renderPub(){
   const s=S.settings;
-  if(done){const r=done,msg=encodeURIComponent(waMsg(r));return `<section class="wrap stack narrow">
-    <div class="panel"><span class="pill p-warn" style="align-self:flex-start">${r.id}</span><h2>${t('done')}</h2>
+  if(done){const r=done;return `<section class="wrap stack narrow">
+    <div class="panel"><span class="pill p-good" style="align-self:flex-start">${esc(r.id)}</span><h2>${t('done')}</h2>
     <p>${t('donet')}</p>
-    <dl class="ovz"><dt>${t('when')}</dt><dd>${fdate(r.start)}${r.end!==r.start?' – '+fdate(r.end):''}</dd><dt>${t('bikes')}</dt><dd>${r.fietsen}</dd><dt>${t('helmets')}</dt><dd>${r.helmen}</dd><dt>${t('total')}</dt><dd>${eur(price(r))}</dd></dl>
-    <div class="grid g2">${[['Lars',s.lars],['Karsten',s.karsten]].map(([n,nr])=>`<a class="wabtn" href="${waLink(nr)}?text=${msg}" target="_blank" rel="noopener">${WA_ICON} ${t('sendto')} ${n}</a>`).join('')}</div>
-    <p class="small muted">${t('pickupt',{o:s.ophalen,t:s.terug})}</p>
+    <dl class="ovz"><dt>${t('ref')}</dt><dd>${esc(r.id)}</dd><dt>${t('when')}</dt><dd>${fdate(r.start)}${r.end!==r.start?' – '+fdate(r.end):''}</dd><dt>${t('bikes')}</dt><dd>${r.fietsen}</dd><dt>${t('helmets')}</dt><dd>${r.helmen}</dd><dt>${t('total')}</dt><dd>${eur(r.prijs)}</dd></dl>
+    <p>${t('pickupt',{o:s.ophalen,t:s.terug})}</p>
+    <p>${s.iban?t('payt',{b:eur(r.prijs),iban:esc(s.iban),id:esc(r.id)}):t('payt2')}</p>
     <button class="btn" data-act="again" style="align-self:flex-start">${t('again')}</button></div>
   </section>`}
   const f=form,n=f.start?nDays(f.start,f.end):0,tot=n*(f.fietsen*s.prijs+f.helmen*s.helmPrijs),fr=f.start?freeRange(f.start,f.end):{f:s.fietsen,h:s.helmen};
@@ -496,13 +426,14 @@ function renderPub(){
   if(step===1)body=`<p class="small muted">${t('q1t')}</p>
     <div class="choices"><div class="choice"><div><b>E-bikes</b><span class="small muted">${eur(s.prijs)} ${t('per')}</span></div>${stepper('fietsen',f.fietsen,s.fietsen)}</div>
     <div class="choice"><div><b>${tr('Helmen','Helmets','Helme')}</b><span class="small muted">${eur(s.helmPrijs)} ${t('per')} · max ${s.helmen}</span></div>${stepper('helmen',f.helmen,s.helmen)}</div></div>
-    ${monthCal()}`;
+    ${availState==='loading'?`<p class="small muted">${t('loading')}</p>`:availState==='error'?`<p class="err">${t('e_avail')}</p>`:''}${monthCal()}`;
   if(step===2)body=`<div class="grid">
     <label>${t('name')}<input id="f-naam" autocomplete="name" value="${esc(f.naam)}"></label>
     <label>${t('email')}<input id="f-email" type="email" autocomplete="email" value="${esc(f.email)}"></label>
     <label>${t('phone')}<input id="f-tel" type="tel" autocomplete="tel" value="${esc(f.tel)}"></label>
     <label>${t('room')}<input id="f-kamer" inputmode="numeric" value="${esc(f.kamer||'')}"></label>
-    <label>${t('note')}<input id="f-opm" value="${esc(f.opm)}"></label></div>
+    <label>${t('note')}<input id="f-opm" value="${esc(f.opm)}"></label>
+    <input id="f-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"></div>
     <p class="small muted">${tr('E-mail en telefoon wissen we 14 dagen na uw huurdag.','Email and phone are deleted 14 days after your rental day.','E-Mail und Telefon löschen wir 14 Tage nach Ihrem Miettag.')} <button type="button" class="linkbtn" data-act="priv">${tr('Privacyverklaring','Privacy statement','Datenschutz')}</button></p>`;
   if(step===3)body=`<dl class="ovz">
     <dt>${t('when')}</dt><dd>${rangeTxt()}</dd><dt>${t('bikes')}</dt><dd>${f.fietsen}</dd><dt>${t('helmets')}</dt><dd>${f.helmen}</dd>
@@ -527,7 +458,7 @@ function renderPub(){
       <div class="bar"><div class="small"><b>${rangeTxt()}</b>${f.start?`<br><span class="muted">${f.fietsen} × e-bike${f.helmen?` + ${f.helmen} × ${tr('helm','helmet','Helm')}`:''}</span>`:''}</div>
         <div class="tot num">${eur(tot)}</div></div>
       <div class="row">${step>1?`<button type="button" class="btn" data-act="back">${t('back')}</button>`:''}<span class="spacer"></span>
-        ${step<3?`<button type="button" class="btn btn-p" data-act="next">${t('next')}</button>`:`<button type="submit" class="btn btn-p">${t('submit')}</button>`}</div>
+        ${step<3?`<button type="button" class="btn btn-p" data-act="next">${t('next')}</button>`:`<button type="submit" class="btn btn-p" ${busy?'disabled':''}>${busy?t('sending'):t('submit')}</button>`}</div>
     </form>
     <div class="panel accs">
       ${acc('pick',tr('Ophalen en betalen','Pick-up and payment','Abholung und Bezahlung'),pickH)}
@@ -536,7 +467,7 @@ function renderPub(){
       ${acc('terms',t('terms'),termsH)}
       ${acc('contact',t('contact'),contactH)}
     </div>
-    <p class="small muted foot">KL Rentals · KvK ${esc(s.kvk)} · <button type="button" class="linkbtn" data-act="priv">${tr('Privacy','Privacy','Datenschutz')}</button></p>
+    <p class="small muted foot">KL Rentals · KvK ${esc(s.kvk)} · <button type="button" class="linkbtn" data-act="priv">${tr('Privacy','Privacy','Datenschutz')}</button> · <a href="/beheer/" class="muted">Beheer</a></p>
   </section>`}
 
 function readForm(){const g=id=>document.getElementById(id);
@@ -551,11 +482,16 @@ function validStep(){const f=form;readForm();
 function pickDay(d){const f=form;
   if(!f.start||!pickEnd||d<f.start){f.start=d;f.end=d;pickEnd=true}
   else{for(let x=f.start;x<=d;x=addD(x,1)){if(S.settings.fietsen-usedOn(x).f<f.fietsen){f.start=d;f.end=d;pickEnd=true;return}}f.end=d;pickEnd=false}}
-function submitBooking(){readForm();const f=form;
+async function submitBooking(){readForm();const f=form;
   if(!f.akkoord)return stepErr(t('e_agree'));
-  const y=pd(f.start).getFullYear(),rnd=Math.random().toString(36).slice(2,6).toUpperCase();
-  done={id:`KL-${y}-${rnd}`,naam:f.naam,email:f.email,tel:f.tel,opm:f.opm,kamer:f.kamer||'',start:f.start,end:f.end,fietsen:f.fietsen,helmen:f.helmen,lang};
-  form={start:'',end:'',fietsen:1,helmen:0,naam:'',email:'',tel:'',opm:'',akkoord:false};step=1;pickEnd=false;render();window.scrollTo(0,0)}
+  if(busy)return;busy=true;render();
+  try{
+    const r=await fetch('/api/bookings',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({start:f.start,end:f.end,fietsen:f.fietsen,helmen:f.helmen,naam:f.naam,email:f.email,tel:f.tel,kamer:f.kamer||'',opm:f.opm,lang,akkoord:true,website:document.getElementById('f-website')?.value||''})});
+    const j=await r.json().catch(()=>({}));busy=false;
+    if(r.status===409){await loadAvail();step=1;return stepErr(t('e_taken'))}
+    if(!r.ok)return stepErr(j.error&&T[lang][j.error]?t(j.error,{d:rangeTxt(),f:'?',h:'?'}):t('e_server'));
+    done=j;form={start:'',end:'',fietsen:1,helmen:0,naam:'',email:'',tel:'',opm:'',akkoord:false};step=1;pickEnd=false;render();window.scrollTo(0,0);loadAvail();
+  }catch(e){busy=false;stepErr(t('e_server'))}}
 
 function modal(html){document.getElementById('modal-root').innerHTML=`<div class="modal" data-close="1"><div class="box" role="dialog" aria-modal="true">${html}</div></div>`}
 function closeModal(){document.getElementById('modal-root').innerHTML=''}
@@ -583,5 +519,6 @@ document.addEventListener('click',e=>{
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.acc')){if(d.open){openAcc=d.dataset.acc;document.querySelectorAll('details.acc[open]').forEach(x=>{if(x!==d)x.open=false})}else if(openAcc===d.dataset.acc)openAcc=''}},true);
 document.addEventListener('submit',e=>{if(e.target.id==='bookf'){e.preventDefault();submitBooking()}});
 render();
+loadAvail();
 </script>
 </body></html>

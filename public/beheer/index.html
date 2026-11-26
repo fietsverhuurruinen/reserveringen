@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>KL Rentals Beheer</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F1F5F5; --surface:#FFFFFF; --sunk:#E6EEEE; --ink:#15302E; --muted:#5A716F; --line:#D3DFDE;
+  --accent:#2C7C77; --accent-ink:#FFFFFF;
+  --good:#2E7D4F; --good-bg:#E2F2E8; --warn:#9A6300; --warn-bg:#FBF0D9; --bad:#B03A2E; --bad-bg:#F8E3E0;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1817; --surface:#152321; --sunk:#1B2C2A; --ink:#E2EDEC; --muted:#93AAA7; --line:#2A3D3B;
+  --accent:#5BB5AE; --accent-ink:#06201E;
+  --good:#7CCB9A; --good-bg:#18352A; --warn:#E5B866; --warn-bg:#3A2E14; --bad:#F08A7E; --bad-bg:#3D1E1A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1817; --surface:#152321; --sunk:#1B2C2A; --ink:#E2EDEC; --muted:#93AAA7; --line:#2A3D3B;
+  --accent:#5BB5AE; --accent-ink:#06201E;
+  --good:#7CCB9A; --good-bg:#18352A; --warn:#E5B866; --warn-bg:#3A2E14; --bad:#F08A7E; --bad-bg:#3D1E1A; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15}
+h2{font-size:1.3rem}
+p{margin:0}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
+.tag{font-family:var(--body);font-size:12px;font-weight:600;background:var(--sunk);color:var(--muted);padding:2px 8px;border-radius:999px}
+.spacer{flex:1}
+button,.btn{font:600 14px var(--body);border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn-p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-s{padding:6px 10px;font-size:13px}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500;color:var(--muted)}
+.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}.chk input{width:auto}
+.stack{display:flex;flex-direction:column;gap:16px;padding-block:18px 48px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}.small{font-size:13px}.num{font-variant-numeric:tabular-nums}
+.err{color:var(--bad);font-size:14px;min-height:1em}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.p-good{background:var(--good-bg);color:var(--good)}.p-warn{background:var(--warn-bg);color:var(--warn)}.p-n{background:var(--sunk);color:var(--muted)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);padding-top:14px;overflow-x:auto}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:8px 12px;flex:1 0 auto}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.list li{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:4px}
+.list li:first-child{border-top:0}
+.list li.canc{opacity:.55}
+.rtop{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.amt{font-family:var(--display);font-weight:700;white-space:nowrap}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.kpi .panel{gap:2px;padding:14px}
+.kpi b{font-family:var(--display);font-size:1.4rem}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .h{font-size:11px;text-align:center;color:var(--muted);text-transform:uppercase}
+.cal .c{border-radius:6px;padding:4px;min-height:42px;font-size:11px;background:var(--sunk)}
+.cal .c b{display:block;font-size:12px}
+.cal .u0{background:transparent;border:1px solid var(--line)}.cal .u1{background:var(--good-bg)}.cal .u2{background:var(--warn-bg)}.cal .u3{background:var(--bad-bg)}
+.modal{position:fixed;inset:0;background:rgba(10,20,20,.5);display:grid;place-items:center;z-index:20;padding:16px}
+.modal .box{background:var(--surface);border-radius:14px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:30}
+.login{max-width:420px;margin:40px auto}
+a{color:var(--accent)}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;font-weight:600}
+@media (max-width:640px){input,select{font-size:16px}.modal{padding:0;align-items:end}.modal .box{border-radius:16px 16px 0 0;max-height:92vh}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">KL Rentals <span class="tag">Beheer</span></a>
+  <span class="spacer"></span>
+  <span class="small muted" id="who"></span>
+  <button class="btn-s" id="logout" hidden>Uitloggen</button>
+</div></header>
+<main id="app" class="wrap"><p class="stack muted">Laden…</p></main>
+<div id="modal-root"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'}).format(+n||0);
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const nDays=(a,b)=>Math.round((pd(b)-pd(a))/864e5)+1;
+const fdate=s=>pd(s).toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'});
+const range=r=>fdate(r.start)+(r.eind!==r.start?' – '+fdate(r.eind):'');
+const mv=(n,w)=>n+' '+w+(n>1?'en':'');
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2400)}
+function modal(html){$('modal-root').innerHTML=`<div class="modal" data-close="1"><div class="box" role="dialog" aria-modal="true">${html}</div></div>`}
+function closeModal(){$('modal-root').innerHTML=''}
+
+let sb=null,session=null,me=null,B=[],tab='vandaag',filter='komend',view='login',loginMsg='';
+const today=()=>me?.today||ds(new Date());
+
+async function api(path,opts={}){
+  const r=await fetch('/api/admin/'+path,{...opts,headers:{'content-type':'application/json',authorization:'Bearer '+session.access_token,...(opts.headers||{})}});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401){view='login';loginMsg=j.error||'Log opnieuw in.';render();throw new Error('401')}
+  if(!r.ok)throw Object.assign(new Error(j.error||'fout'),{data:j,status:r.status});
+  return j}
+async function reload(){B=(await api('bookings')).bookings;render()}
+
+/* ---------- views ---------- */
+function loginView(){return `<div class="panel login" style="margin-top:32px">
+  <h2>Inloggen</h2>
+  <p class="small muted">Alleen voor Lars en Karsten.</p>
+  <label>E-mail<input id="l-mail" type="email" autocomplete="username"></label>
+  <label>Wachtwoord<input id="l-pw" type="password" autocomplete="current-password"></label>
+  <p class="err" id="l-err">${esc(loginMsg)}</p>
+  <div class="row"><button class="btn btn-p" data-act="login">Inloggen</button><span class="spacer"></span><button class="linkbtn" data-act="forgot">Wachtwoord vergeten?</button></div>
+</div>`}
+function newPwView(){return `<div class="panel login" style="margin-top:32px"><h2>Nieuw wachtwoord</h2>
+  <label>Nieuw wachtwoord (minimaal 10 tekens)<input id="n-pw" type="password" autocomplete="new-password"></label>
+  <p class="err" id="l-err"></p><button class="btn btn-p" data-act="setpw">Opslaan</button></div>`}
+
+const active=()=>B.filter(r=>r.status==='bevestigd');
+function usedOn(d){let f=0,h=0;active().forEach(r=>{if(r.start<=d&&d<=r.eind){f+=r.fietsen;h+=r.helmen}});return{f,h}}
+function payPill(r){if(r.status==='geannuleerd')return '<span class="pill p-n">Geannuleerd</span>';
+  return r.pay_status==='betaald'?`<span class="pill p-good">Betaald · ${esc(r.pay_door||'')} · ${esc(r.pay_methode||'')}</span>`:'<span class="pill p-warn">Nog betalen</span>'}
+function item(r,{actions=true}={}){return `<li class="${r.status==='geannuleerd'?'canc':''}">
+  <div class="rtop"><div><b>${range(r)}</b> <span class="small muted">${esc(r.id)}</span></div><span class="amt num">${eur(r.prijs)}</span></div>
+  <div>${esc(r.naam)}${r.kamer?` <span class="pill p-n">Kamer ${esc(r.kamer)}</span>`:''} · ${mv(r.fietsen,'fiets')}${r.helmen?` · ${r.helmen} helm`:''}</div>
+  <div class="small muted">${r.gewist?'Contactgegevens gewist (AVG)':[r.tel&&`<a href="tel:${esc(r.tel)}">${esc(r.tel)}</a>`,r.email&&`<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>`].filter(Boolean).join(' · ')}${r.opm?`<br>“${esc(r.opm)}”`:''}</div>
+  ${actions?`<div class="row">${payPill(r)}<span class="spacer"></span>
+    ${r.status==='bevestigd'&&r.pay_status!=='betaald'?`<button class="btn-s btn-p" data-pay="${r.id}">Betaald</button>`:''}
+    ${r.status==='bevestigd'&&r.pay_status==='betaald'?`<button class="btn-s" data-unpay="${r.id}">Toch niet betaald</button>`:''}
+    ${r.status==='bevestigd'?`<button class="btn-s" data-cancel="${r.id}">Annuleer</button>`:''}</div>`:''}
+</li>`}
+function vandaag(){const t0=today(),t1=addD(t0,1);
+  const late=active().filter(r=>r.eind<t0&&r.pay_status!=='betaald');
+  const open=active().filter(r=>r.pay_status!=='betaald').reduce((a,r)=>a+ +r.prijs,0);
+  const y=t0.slice(0,4),omzet=B.filter(r=>r.status==='bevestigd'&&r.pay_status==='betaald'&&(r.pay_datum||'').startsWith(y)).reduce((a,r)=>a+ +r.prijs,0);
+  const dag=(d,l)=>{const list=active().filter(r=>r.start===d);const f=list.reduce((a,r)=>a+r.fietsen,0);
+    return `<div class="panel"><div class="row"><h2>${l}</h2><span class="small muted">${fdate(d)}</span><span class="spacer"></span>${f?`<span class="pill p-good">${mv(f,'fiets')} ophalen</span>`:''}</div>
+    ${list.length?`<ul class="list">${list.map(r=>item(r)).join('')}</ul>`:'<p class="small muted">Niemand komt ophalen.</p>'}</div>`};
+  const komend=active().filter(r=>r.start>t1).sort((a,b)=>a.start.localeCompare(b.start)).slice(0,10);
+  return `${late.length?`<div class="panel" style="border-color:var(--warn);background:var(--warn-bg)"><h2>Nog niet betaald (${late.length})</h2><p class="small">De huurdag is voorbij, maar er is geen betaling vastgelegd.</p><ul class="list">${late.map(r=>item(r)).join('')}</ul></div>`:''}
+  <div class="kpi"><div class="panel"><span class="small muted">Omzet ${y} (betaald)</span><b class="num">${eur(omzet)}</b></div>
+    <div class="panel"><span class="small muted">Nog te ontvangen</span><b class="num">${eur(open)}</b></div></div>
+  ${dag(t0,'Vandaag')}${dag(t1,'Morgen')}
+  <div class="panel"><h2>Daarna</h2>${komend.length?`<ul class="list">${komend.map(r=>item(r,{actions:false})).join('')}</ul>`:'<p class="small muted">Nog geen reserveringen verder vooruit.</p>'}</div>
+  <div class="panel"><h2>Bezetting komende weken</h2>${calendar()}<p class="small muted">Getal = verhuurde fietsen van de ${me.cfg.fietsen}.</p></div>`}
+function calendar(){const t0=today(),off=(pd(t0).getDay()+6)%7,start=addD(t0,-off),max=me.cfg.fietsen;
+  let h='<div class="cal">'+['ma','di','wo','do','vr','za','zo'].map(x=>`<div class="h">${x}</div>`).join('');
+  for(let i=0;i<35;i++){const d=addD(start,i),u=usedOn(d).f,c=u===0?'u0':u>=max?'u3':u>=max-2?'u2':'u1';
+    h+=`<div class="c ${c}" style="${d<t0?'opacity:.4':''}"><b>${pd(d).getDate()}</b>${u?`${u}/${max}`:''}</div>`}
+  return h+'</div>'}
+function boekingen(){const t0=today();
+  const F={komend:r=>r.eind>=t0,open:r=>r.status==='bevestigd'&&r.pay_status!=='betaald',alles:()=>true};
+  let list=B.filter(F[filter]);if(filter==='komend')list=list.sort((a,b)=>a.start.localeCompare(b.start));
+  return `<div class="panel"><div class="row"><h2>Boekingen</h2><span class="spacer"></span><button class="btn btn-p" data-act="new">+ Toevoegen</button></div>
+  <div class="row">${[['komend','Komend'],['open','Nog betalen'],['alles','Alles']].map(([k,l])=>`<button class="btn-s ${filter===k?'btn-p':''}" data-filter="${k}">${l}</button>`).join('')}</div>
+  <p class="small muted">${list.length} reservering(en). Ook voor boekingen via WhatsApp, telefoon of de receptie: gebruik "+ Toevoegen".</p>
+  ${list.length?`<ul class="list">${list.map(r=>item(r)).join('')}</ul>`:'<p class="small muted">Niets gevonden.</p>'}</div>`}
+
+function render(){
+  $('logout').hidden=view!=='app';$('who').textContent=view==='app'&&me?me.who:'';
+  if(view==='login')return $('app').innerHTML=loginView();
+  if(view==='newpw')return $('app').innerHTML=newPwView();
+  $('app').innerHTML=`<div class="tabs" role="tablist">${[['vandaag','Vandaag'],['boekingen','Boekingen']].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-tab="${k}">${l}</button>`).join('')}</div>
+  <section class="stack">${tab==='vandaag'?vandaag():boekingen()}</section>`}
+
+/* ---------- acties ---------- */
+const V=id=>$(id)?.value;
+const ERR={e_dates:'Kies een geldige begin- en einddatum.',e_long:'Maximaal 60 dagen.',e_fields:'Vul een naam in.',e_full:'Niet genoeg fietsen of helmen vrij op die dag(en).'};
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button,[data-close]');if(!b)return;
+  if(b.dataset.close&&e.target===b)return closeModal();
+  const d=b.dataset;
+  try{
+  if(d.act==='login'){const err=$('l-err');err.textContent='';b.disabled=true;
+    const {data,error}=await sb.auth.signInWithPassword({email:V('l-mail').trim(),password:V('l-pw')});b.disabled=false;
+    if(error){err.textContent='Inloggen mislukt: controleer e-mail en wachtwoord.';return}
+    session=data.session;return start()}
+  if(d.act==='forgot'){const mail=V('l-mail').trim();if(!mail){$('l-err').textContent='Vul eerst je e-mailadres in.';return}
+    await sb.auth.resetPasswordForEmail(mail,{redirectTo:location.origin+'/beheer/'});$('l-err').textContent='Als dit adres bekend is, is er een mail met een link verstuurd.';return}
+  if(d.act==='setpw'){const pw=V('n-pw');if(!pw||pw.length<10){$('l-err').textContent='Minimaal 10 tekens.';return}
+    const {error}=await sb.auth.updateUser({password:pw});if(error){$('l-err').textContent=error.message;return}toast('Wachtwoord opgeslagen');return start()}
+  if(b.id==='logout'){await sb.auth.signOut();session=null;me=null;view='login';loginMsg='';return render()}
+  if(d.tab){tab=d.tab;return render()}
+  if(d.filter){filter=d.filter;return render()}
+  if(d.pay){const r=B.find(x=>x.id===d.pay);modal(`<h2>Betaling ${esc(r.id)}</h2><p>${esc(r.naam)} · ${eur(r.prijs)}</p>
+    <div class="grid"><label>Ontvangen door<select id="p-door">${['Lars','Karsten'].map(n=>`<option ${n===me.who?'selected':''}>${n}</option>`).join('')}</select></label>
+    <label>Hoe<select id="p-meth"><option>Tikkie</option><option>Overboeking</option><option>Contant</option><option>Betaalverzoek</option></select></label>
+    <label>Datum<input type="date" id="p-datum" value="${today()}"></label></div>
+    <div class="row"><button class="btn btn-p" data-paysave="${r.id}">Opslaan</button><button class="btn" data-close="1">Annuleren</button></div>`);return}
+  if(d.paysave){b.disabled=true;await api(`bookings/${d.paysave}/pay`,{method:'POST',body:JSON.stringify({door:V('p-door'),methode:V('p-meth'),datum:V('p-datum')})});closeModal();toast('Betaling vastgelegd');return reload()}
+  if(d.unpay){await api(`bookings/${d.unpay}/unpay`,{method:'POST',body:'{}'});toast('Weer op "nog betalen" gezet');return reload()}
+  if(d.cancel){const r=B.find(x=>x.id===d.cancel),late=nDays(today(),r.start)-1<1;
+    modal(`<h2>${esc(r.id)} annuleren?</h2><p>${esc(r.naam)}, ${range(r)}.</p><p>${late?'<span class="pill p-warn">Binnen 24 uur</span> Volgens de voorwaarden blijft de volledige huur verschuldigd.':'Meer dan 24 uur van tevoren: kosteloos annuleren.'}</p>
+    <div class="row"><button class="btn btn-p" data-cancelok="${r.id}">Ja, annuleren</button><button class="btn" data-close="1">Terug</button></div>`);return}
+  if(d.cancelok){b.disabled=true;await api(`bookings/${d.cancelok}/cancel`,{method:'POST',body:'{}'});closeModal();toast('Geannuleerd, de fietsen zijn weer vrij');return reload()}
+  if(d.act==='new'){modal(`<h2>Reservering toevoegen</h2><div class="grid">
+    <label>Van<input type="date" id="e-start" value="${today()}"></label><label>Tot en met<input type="date" id="e-end" value="${today()}"></label>
+    <label>Fietsen<input type="number" id="e-fietsen" min="1" max="${me.cfg.fietsen}" value="2"></label><label>Helmen<input type="number" id="e-helmen" min="0" max="${me.cfg.helmen}" value="0"></label>
+    <label>Naam<input id="e-naam"></label><label>Kamernummer<input id="e-kamer"></label>
+    <label>Telefoon<input id="e-tel" type="tel"></label><label>E-mail<input id="e-email" type="email"></label>
+    <label>Afwijkende prijs (leeg = normaal)<input type="number" step="0.01" min="0" id="e-prijs" placeholder="bijv. 0 of 120"></label>
+    <label>Taal klant<select id="e-lang"><option value="nl">Nederlands</option><option value="en">Engels</option><option value="de">Duits</option></select></label></div>
+    <label class="chk"><input type="checkbox" id="e-melden"> Bevestiging mailen naar de klant</label>
+    <p class="small muted">Normale prijs: ${eur(me.cfg.prijs)} per fiets en ${eur(me.cfg.helmPrijs)} per helm per dag.</p>
+    <p class="err" id="e-err"></p><div class="row"><button class="btn btn-p" data-act="newsave">Opslaan</button><button class="btn" data-close="1">Annuleren</button></div>`);return}
+  if(d.act==='newsave'){b.disabled=true;
+    try{const j=await api('bookings',{method:'POST',body:JSON.stringify({start:V('e-start'),end:V('e-end'),fietsen:+V('e-fietsen'),helmen:+V('e-helmen'),naam:V('e-naam'),kamer:V('e-kamer'),tel:V('e-tel'),email:V('e-email'),prijs:V('e-prijs'),lang:V('e-lang'),melden:$('e-melden').checked})});
+      closeModal();toast(j.id+' toegevoegd');return reload()}
+    catch(err){b.disabled=false;if(err.message!=='401')$('e-err').textContent=ERR[err.message]||'Opslaan mislukt.';return}}
+  }catch(err){if(err.message!=='401')toast('Er ging iets mis: '+err.message)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&view==='login'&&(e.target.id==='l-pw'||e.target.id==='l-mail'))document.querySelector('[data-act=login]').click()});
+
+async function start(){
+  try{me=await api('me');view='app';render();await reload()}
+  catch(err){if(err.message!=='401'){$('app').innerHTML='<p class="stack err">Kon de gegevens niet laden. Probeer het later opnieuw.</p>'}}
+}
+(async()=>{
+  try{const c=await (await fetch('/api/config')).json();
+    if(!c.supabaseUrl||!c.supabaseKey)throw new Error('config');
+    sb=supabase.createClient(c.supabaseUrl,c.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true}});
+  }catch(e){$('app').innerHTML='<p class="stack err">Supabase is nog niet gekoppeld (zie README).</p>';return}
+  sb.auth.onAuthStateChange((ev,s)=>{session=s;if(ev==='PASSWORD_RECOVERY'){view='newpw';render()}});
+  const {data}=await sb.auth.getSession();session=data.session;
+  if(view==='newpw')return render();
+  if(session)start();else{view='login';render()}
+})();
+</script>
+</body>
+</html>
