@@ -241,8 +241,32 @@ async function adminUser(req, env) {
 
 /* ---------- routes ---------- */
 async function handleApi(req, env, ctx, url) {
-  if (!env.SUPABASE_URL || !env.SUPABASE_SECRET_KEY) return json({ error: 'Supabase niet gekoppeld' }, 500);
   const path = url.pathname, method = req.method;
+
+  if (path === '/api/config' && method === 'GET')
+    return json({ supabaseUrl: env.SUPABASE_URL, supabaseKey: env.SUPABASE_PUBLISHABLE_KEY || '' });
+
+  // Controlepagina: laat zien wat er is ingesteld (nooit de waarden zelf)
+  if (path === '/api/status' && method === 'GET') {
+    const st = {
+      versie: 'supabase-1',
+      SUPABASE_URL: !!env.SUPABASE_URL && !env.SUPABASE_URL.includes('VUL-IN'),
+      SUPABASE_PUBLISHABLE_KEY: !!env.SUPABASE_PUBLISHABLE_KEY,
+      SUPABASE_SECRET_KEY: !!env.SUPABASE_SECRET_KEY,
+      ADMIN_EMAILS: !!env.ADMIN_EMAILS,
+      CALLMEBOT_KEY_LARS: !!env.CALLMEBOT_KEY_LARS,
+      CALLMEBOT_KEY_KARSTEN: !!env.CALLMEBOT_KEY_KARSTEN,
+      RESEND_API_KEY: !!env.RESEND_API_KEY,
+      database: 'niet getest',
+    };
+    if (st.SUPABASE_URL && st.SUPABASE_SECRET_KEY) {
+      try { await sb(env, 'bookings?select=id&limit=1'); st.database = 'ok'; }
+      catch (e) { st.database = /bookings|relation|schema cache/i.test(e.message) ? 'tabel ontbreekt: voer het SQL-bestand uit' : e.status === 401 ? 'secret key klopt niet' : 'fout: ' + e.message.slice(0, 120); }
+    }
+    return json(st);
+  }
+
+  if (!env.SUPABASE_URL || !env.SUPABASE_SECRET_KEY) return json({ error: 'Supabase niet gekoppeld' }, 500);
 
   if (path === '/api/availability' && method === 'GET') {
     const today = todayNL();
@@ -250,9 +274,6 @@ async function handleApi(req, env, ctx, url) {
     if (!validDate(from) || !validDate(to) || to < from || nDays(from, to) > 400) return json({ error: 'bad range' }, 400);
     return json({ cfg: cfg(env), today, days: await usage(env, from, to) }, 200, { 'cache-control': 'no-store' });
   }
-
-  if (path === '/api/config' && method === 'GET')
-    return json({ supabaseUrl: env.SUPABASE_URL, supabaseKey: env.SUPABASE_PUBLISHABLE_KEY || '' });
 
   const readBody = async () => {
     if (!(req.headers.get('content-type') || '').includes('application/json')) return null;
